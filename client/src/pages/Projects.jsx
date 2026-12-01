@@ -1,7 +1,7 @@
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import { fetcher } from "@/utils/helpers";
 import { ExternalLink, Github, Star } from "lucide-react";
-import { m, useMotionValue, useSpring } from "framer-motion";
+import { m } from "framer-motion";
 import useSWR from "swr";
 
 const USER = import.meta.env.VITE_GITHUB_USERNAME || "itswill00";
@@ -10,6 +10,15 @@ const REPOS_API = `https://api.github.com/users/${USER}/repos?per_page=100&sort=
 const EXCLUDED = new Set([USER.toLowerCase(), "personal-portfolio"]);
 
 const cleanText = (text) => (text ? text.replace(/\s*[\u2014\u2013]\s*/g, ", ") : "");
+
+const relativeTime = (iso) => {
+  if (!iso) return "";
+  const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+  if (days < 1) return "today";
+  if (days < 30) return `${days}d ago`;
+  if (days < 365) return `${Math.floor(days / 30)}mo ago`;
+  return `${Math.floor(days / 365)}y ago`;
+};
 
 const LANG_COLOR = {
   JavaScript: "#f1e05a",
@@ -89,81 +98,62 @@ const pickProjects = (repos) =>
     .slice(0, 6);
 
 const RepoCard = ({ repo }) => {
-  const rotX = useSpring(useMotionValue(0), { stiffness: 180, damping: 18 });
-  const rotY = useSpring(useMotionValue(0), { stiffness: 180, damping: 18 });
-
-  const handleTilt = (event) => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width - 0.5;
-    const py = (event.clientY - rect.top) / rect.height - 0.5;
-    rotX.set(py * -5);
-    rotY.set(px * 7);
-  };
-
-  const resetTilt = () => {
-    rotX.set(0);
-    rotY.set(0);
-  };
-
   const color = LANG_COLOR[repo.language] || "#7c6cff";
-  const tags = (repo.topics?.length ? repo.topics : [repo.language])
-    .filter(Boolean)
-    .slice(0, 4);
-  const initial = repo.name.replace(/[^a-zA-Z0-9]/g, "").charAt(0).toUpperCase();
+  const tags = (repo.topics || []).filter(Boolean).slice(0, 4);
 
   return (
     <m.div
-      onPointerMove={handleTilt}
-      onPointerLeave={resetTilt}
-      style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 900 }}
+      whileHover={{ y: -2 }}
+      transition={{ type: "spring", stiffness: 320, damping: 26 }}
       className="liquid-glass rounded-2xl overflow-hidden h-full flex flex-col group"
     >
       <div
-        className="relative h-36 flex items-center justify-center overflow-hidden"
+        className="relative h-28 px-5 py-4 flex flex-col justify-between overflow-hidden"
         style={{
-          background: `radial-gradient(120% 130% at 20% 0%, ${color}33, transparent 60%), linear-gradient(140deg, #121218, #0a0a0f)`,
+          background: `radial-gradient(120% 140% at 15% 0%, ${color}2e, transparent 62%), linear-gradient(140deg, #121218, #0a0a0f)`,
         }}
       >
-        <span
-          className="text-6xl font-bold tracking-tight opacity-80 transition-transform duration-500 group-hover:scale-105"
-          style={{ color }}
-          aria-hidden="true"
-        >
-          {initial}
-        </span>
-        <div
-          className="absolute inset-x-0 bottom-0 h-px opacity-60"
-          style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }}
-        />
-      </div>
-
-      <div className="p-6 flex flex-col flex-grow">
-        <div className="flex items-start justify-between gap-3 mb-2">
-          <h3 className="text-lg font-semibold break-all">{repo.name}</h3>
+        <div className="flex items-center justify-between gap-3">
+          <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-gray-400">
+            <span
+              className="w-2 h-2 rounded-full shrink-0"
+              style={{ background: color }}
+              aria-hidden="true"
+            />
+            {repo.language || "Code"}
+          </span>
           {repo.stargazers_count > 0 && (
-            <span className="flex items-center gap-1 text-xs text-gray-400 shrink-0">
-              <Star className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="flex items-center gap-1 font-mono text-[11px] text-gray-400 shrink-0">
+              <Star className="w-3 h-3" aria-hidden="true" />
               {repo.stargazers_count}
             </span>
           )}
         </div>
 
-        <p className="text-sm text-gray-400 mb-4 flex-grow line-clamp-3">
+        <div className="flex items-end justify-between gap-3">
+          <p className="font-mono text-[11px] leading-relaxed text-gray-500 line-clamp-2">
+            {tags.map((tag) => `#${tag}`).join("  ")}
+          </p>
+          <span className="font-mono text-[11px] text-gray-600 shrink-0">
+            {relativeTime(repo.pushed_at)}
+          </span>
+        </div>
+
+        <div
+          className="absolute inset-x-0 bottom-0 h-px opacity-60"
+          style={{
+            background: `linear-gradient(90deg, transparent, ${color}, transparent)`,
+          }}
+        />
+      </div>
+
+      <div className="p-6 flex flex-col flex-grow">
+        <h2 className="text-lg font-semibold break-all mb-2">{repo.name}</h2>
+
+        <p className="text-sm text-gray-400 mb-5 flex-grow line-clamp-3">
           {cleanText(repo.description) ||
             "No description yet. Open the repo to see the code."}
         </p>
-
-        <div className="flex flex-wrap gap-2 mb-4">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-2 py-1 text-[11px] rounded-md bg-white/[0.06] border border-white/10 text-gray-300"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
 
         <div className="flex items-center gap-4 text-sm">
           <a
@@ -203,11 +193,11 @@ const Projects = () => {
   const projects = repos.length ? repos : FALLBACK;
 
   return (
-    <div className="min-h-screen pt-20 px-4 max-w-6xl mx-auto pb-8">
+    <div className="min-h-dvh pt-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pb-8">
       <ScrollAnimation>
-        <h2 className="text-4xl font-bold mb-3 gradient-text">
+        <h1 className="text-4xl font-bold mb-3 gradient-text">
           Featured Projects
-        </h2>
+        </h1>
         <p className="text-gray-400 mb-12">
           Live from{" "}
           <a
