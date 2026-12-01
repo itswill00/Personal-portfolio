@@ -1,5 +1,5 @@
 import { ScrollAnimation } from "@/components/ScrollAnimation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { BarChart2, RefreshCw, Repeat2, TrendingUp, Users } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -214,7 +214,7 @@ const ColumnChart = ({ data }) => {
         <div className="relative w-full" onMouseLeave={() => setTooltip(null)}>
           <AnimatePresence>
             {tooltip && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, scale: 0.95, y: -4 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
@@ -263,7 +263,7 @@ const ColumnChart = ({ data }) => {
                     </p>
                   )}
                 </div>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
           <svg
@@ -562,7 +562,7 @@ const Analytics = () => {
             >
               {/* cooldown progress bar */}
               {cooldown > 0 && (
-                <motion.div
+                <m.div
                   className="absolute inset-0 bg-white/5 origin-left"
                   initial={{ scaleX: 1 }}
                   animate={{ scaleX: 0 }}
@@ -617,7 +617,7 @@ const Analytics = () => {
                 />
               </div>
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={chartPeriod}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -625,7 +625,7 @@ const Analytics = () => {
                   transition={{ duration: 0.2 }}
                 >
                   <ColumnChart data={chartData} />
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </ScrollAnimation>
@@ -647,7 +647,7 @@ const Analytics = () => {
                 />
               </div>
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={activePeriodTab}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -655,7 +655,7 @@ const Analytics = () => {
                   transition={{ duration: 0.2 }}
                 >
                   <HorizontalBarChart data={pageData} />
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </ScrollAnimation>

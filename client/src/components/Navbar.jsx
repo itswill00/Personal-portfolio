@@ -1,4 +1,4 @@
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { m, useMotionValueEvent, useScroll } from "framer-motion";
 import { Code2, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -43,7 +43,7 @@ const Navbar = () => {
   }, [location.pathname]);
 
   return (
-    <motion.nav
+    <m.nav
       ref={menuRef}
       className="fixed top-0 w-full z-50"
       initial={{ y: -100 }}
@@ -114,7 +114,7 @@ const Navbar = () => {
 
         {/* Mobile menu dropdown */}
         {isMenuOpen && (
-          <motion.div
+          <m.div
             className="md:hidden absolute top-full left-0 right-0 bg-black/50 backdrop-blur-xl"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -139,10 +139,10 @@ const Navbar = () => {
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </div>
-    </motion.nav>
+    </m.nav>
   );
 };
 

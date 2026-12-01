@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   Briefcase,
   MapPin,
@@ -125,7 +125,7 @@ const Experience = () => {
                     ))}
                   </ul>
 
-                  <motion.a
+                  <m.a
                     href={exp.certificateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -134,7 +134,7 @@ const Experience = () => {
                   >
                     View Certificate
                     <ExternalLink className="w-4 h-4" />
-                  </motion.a>
+                  </m.a>
                 </div>
 
                 <div className="relative hidden md:block">
@@ -150,7 +150,7 @@ const Experience = () => {
                     <div className="absolute inset-0 bg-gradient-to-r from-gray-800/80 to-transparent" />
                   </div>
                   <div className="relative h-full flex items-center justify-center">
-                    <motion.a
+                    <m.a
                       href={exp.certificateUrl}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -159,7 +159,7 @@ const Experience = () => {
                     >
                       View Certificate
                       <ExternalLink className="w-4 h-4" />
-                    </motion.a>
+                    </m.a>
                   </div>
                 </div>
               </div>

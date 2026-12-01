@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import {
   GraduationCap,
   Calendar,
@@ -62,7 +62,7 @@ const Education = () => {
   return (
     <div className="min-h-screen pt-20 px-4 max-w-6xl mx-auto pb-20">
       <ScrollAnimation>
-        <motion.div
+        <m.div
           className="flex items-center gap-3 mb-12"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -70,7 +70,7 @@ const Education = () => {
         >
           <GraduationCap className="w-8 h-8" />
           <h2 className="text-4xl font-bold gradient-text">Education</h2>
-        </motion.div>
+        </m.div>
       </ScrollAnimation>
 
       <div className="space-y-12">
@@ -148,7 +148,7 @@ const Education = () => {
                     </div>
                   )}
 
-                  <motion.a
+                  <m.a
                     href={edu.resultUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -157,7 +157,7 @@ const Education = () => {
                   >
                     View Result
                     <ExternalLink className="w-4 h-4" />
-                  </motion.a>
+                  </m.a>
                 </div>
               </div>
             </div>

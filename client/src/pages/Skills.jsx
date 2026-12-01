@@ -22,7 +22,6 @@ import {
   GitLogo,
   TailwindLogo,
   NextjsLogo,
-  VercelLogo,
   PythonLogo,
   ReduxLogo,
   ExpressLogo,
@@ -36,6 +35,7 @@ import {
   UbuntuLogo,
   LinuxLogo,
 } from "@/components/TechLogos";
+import VercelLogo from "@/components/VercelLogo";
 
 const skills = [
   {

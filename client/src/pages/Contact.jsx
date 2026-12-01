@@ -1,6 +1,6 @@
 import { CONTACT_INFO, OFFICE_HOURS } from "@/config/contact";
 import { validateContactForm } from "@/utils/helpers";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   Clock,
   Edit2,
@@ -192,12 +192,12 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen pt-16 sm:pt-20 px-4 max-w-6xl mx-auto pb-16 sm:pb-20">
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <motion.div
+        <m.div
           className="flex items-center gap-3 mb-8 sm:mb-12"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -207,12 +207,12 @@ const Contact = () => {
           <h2 className="text-3xl sm:text-4xl font-bold gradient-text">
             Get in Touch
           </h2>
-        </motion.div>
+        </m.div>
 
         <div className="grid lg:grid-cols-[1fr,1.5fr] gap-8 sm:gap-12">
           {/* Left: contact info */}
           <div className="space-y-6 sm:space-y-8">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -223,7 +223,7 @@ const Contact = () => {
               </h3>
               <div className="space-y-3 sm:space-y-4">
                 {contactInfo.map((info, index) => (
-                  <motion.div
+                  <m.div
                     key={info.label}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
@@ -260,12 +260,12 @@ const Contact = () => {
                         </div>
                       </div>
                     )}
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
@@ -276,7 +276,7 @@ const Contact = () => {
               </h3>
               <div className="flex flex-wrap gap-3 sm:gap-4">
                 {socialLinks.map((social, index) => (
-                  <motion.a
+                  <m.a
                     key={social.label}
                     href={social.link}
                     target="_blank"
@@ -292,12 +292,12 @@ const Contact = () => {
                     <span className="text-gray-400 group-hover:text-white transition-colors text-sm">
                       {social.label}
                     </span>
-                  </motion.a>
+                  </m.a>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
@@ -311,11 +311,11 @@ const Contact = () => {
                 <p>{OFFICE_HOURS.saturday}</p>
                 <p>{OFFICE_HOURS.sunday}</p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
 
           {/* Right: form box · pending card lives inside here */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -408,17 +408,17 @@ const Contact = () => {
               </div>
 
               {submitStatus === "success" && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-sm"
                 >
                   Message sent successfully! I&apos;ll get back to you soon.
-                </motion.div>
+                </m.div>
               )}
 
               {submitStatus === "error" && (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm"
@@ -430,7 +430,7 @@ const Contact = () => {
                   >
                     {CONTACT_INFO.email}
                   </a>
-                </motion.div>
+                </m.div>
               )}
 
               <button
@@ -454,7 +454,7 @@ const Contact = () => {
               {/* Pending card · inside the form box, below the button */}
               <AnimatePresence>
                 {pendingData && (
-                  <motion.div
+                  <m.div
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 12 }}
@@ -476,7 +476,7 @@ const Contact = () => {
 
                     {/* Progress bar */}
                     <div className="w-full h-1 bg-white/10 rounded-full mb-4 overflow-hidden">
-                      <motion.div
+                      <m.div
                         className="h-full bg-amber-400 rounded-full"
                         initial={{ width: "100%" }}
                         animate={{ width: `${progressPct}%` }}
@@ -531,13 +531,13 @@ const Contact = () => {
                         Cancel
                       </button>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </form>
-          </motion.div>
+          </m.div>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 };

@@ -1,3 +1,14 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: optional;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -86,7 +97,6 @@ body {
 .hero-aurora .blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
   opacity: 0.5;
   mix-blend-mode: screen;
   will-change: transform;
@@ -97,7 +107,7 @@ body {
   height: 46vw;
   left: 6%;
   top: 6%;
-  background: radial-gradient(circle, rgba(79, 70, 229, 0.95), transparent 68%);
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.95), transparent 72%);
   animation: aurora-drift-1 16s ease-in-out infinite;
 }
 
@@ -106,7 +116,7 @@ body {
   height: 38vw;
   right: 6%;
   top: -4%;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.9), transparent 68%);
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.9), transparent 72%);
   animation: aurora-drift-2 21s ease-in-out infinite;
 }
 
@@ -115,7 +125,7 @@ body {
   height: 36vw;
   left: 34%;
   bottom: -14%;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.9), transparent 68%);
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.9), transparent 72%);
   animation: aurora-drift-3 18s ease-in-out infinite;
 }
 
@@ -136,7 +146,6 @@ body {
 
 @media (max-width: 640px) {
   .hero-aurora .blob {
-    filter: blur(60px);
     opacity: 0.45;
   }
   .hero-aurora .blob-1 { width: 70vw; height: 70vw; }
@@ -272,5 +281,30 @@ html.is-refracting .liquid-glass[data-lens].glass-on::before {
   .liquid-glass::before {
     animation: none !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Baked rays: one shader frame, animated by the compositor only */
+.light-rays-container canvas.rays-baked {
+  transform-origin: 50% 0%;
+  animation: rays-breathe 26s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes rays-breathe {
+  0% {
+    transform: scale(1) translateY(0);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(1.08) translateY(-1.5%);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-rays-container canvas.rays-baked {
+    animation: none;
   }
 }

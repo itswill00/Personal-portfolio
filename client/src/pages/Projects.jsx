@@ -1,7 +1,7 @@
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import { fetcher } from "@/utils/helpers";
 import { ExternalLink, Github, Star } from "lucide-react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { m, useMotionValue, useSpring } from "framer-motion";
 import useSWR from "swr";
 
 const USER = import.meta.env.VITE_GITHUB_USERNAME || "itswill00";
@@ -111,7 +111,7 @@ const RepoCard = ({ repo }) => {
   const initial = repo.name.replace(/[^a-zA-Z0-9]/g, "").charAt(0).toUpperCase();
 
   return (
-    <motion.div
+    <m.div
       onPointerMove={handleTilt}
       onPointerLeave={resetTilt}
       style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 900 }}
@@ -185,7 +185,7 @@ const RepoCard = ({ repo }) => {
           )}
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 

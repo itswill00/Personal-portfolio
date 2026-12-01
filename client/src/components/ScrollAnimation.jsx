@@ -1,26 +1,25 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const variants = {
-  hidden: { opacity: 0, y: 42, filter: "blur(8px)" },
-  visible: { opacity: 1, y: 0, filter: "blur(0px)" },
+  hidden: { opacity: 0, y: 38 },
+  visible: { opacity: 1, y: 0 },
 };
 
 export const ScrollAnimation = ({ children, className, delay = 0 }) => (
-  <motion.div
+  <m.div
     variants={variants}
     initial="hidden"
     whileInView="visible"
     viewport={{ once: true, margin: "-80px" }}
     transition={{
       type: "spring",
-      stiffness: 90,
+      stiffness: 95,
       damping: 22,
-      mass: 0.9,
+      mass: 0.85,
       delay,
-      filter: { duration: 0.6, ease: "easeOut" },
     }}
     className={className}
   >
     {children}
-  </motion.div>
+  </m.div>
 );

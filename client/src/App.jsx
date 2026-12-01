@@ -9,7 +9,7 @@ import {
 import { useSEO } from "@/hooks/useSEO";
 import { useVisitorTracking } from "@/hooks/useVisitorTracking";
 import { initSmoothScroll, scrollToTop } from "@/utils/smoothScroll";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
 import { Suspense, lazy, useEffect } from "react";
 import {
   BrowserRouter,
@@ -37,9 +37,11 @@ function AppLayout() {
   }, [location.pathname]);
 
   return (
+    <LazyMotion features={domAnimation} strict>
     <div className="min-h-screen flex flex-col">
       <ErrorBoundary fallback={null}>
         <LiquidGlassFilter />
+        {!window.location.search.includes("nogl") && (
         <Background3D
           raysColor="#7c6cff"
           raysSpeed={0.7}
@@ -51,17 +53,18 @@ function AppLayout() {
           noiseAmount={0.06}
           distortion={0.02}
         />
+        )}
       </ErrorBoundary>
       <Navbar />
       <main className="flex-grow">
         <ErrorBoundary>
           <Suspense fallback={<Loading />}>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={location.pathname}
-                initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               >
             <Routes location={location}>
@@ -72,13 +75,14 @@ function AppLayout() {
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </Suspense>
         </ErrorBoundary>
       </main>
       <Footer />
     </div>
+    </LazyMotion>
   );
 }
 

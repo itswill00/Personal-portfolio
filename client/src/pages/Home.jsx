@@ -1,7 +1,7 @@
-import { VercelLogo } from "@/components/TechLogos";
+import VercelLogo from "@/components/VercelLogo";
 import { CONTACT_INFO } from "@/config/contact";
 import { fetcher, formatRepoCount, isTouchDevice } from "@/utils/helpers";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Check, Copy, Github, Instagram, Send, User } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -19,11 +19,10 @@ const container = {
 };
 
 const item = {
-  hidden: { opacity: 0, y: 26, filter: "blur(10px)" },
+  hidden: { opacity: 0, y: 26 },
   show: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: { duration: 0.9, ease: EASE },
   },
 };
@@ -68,13 +67,13 @@ const Home = () => {
         <span className="blob blob-3" />
       </div>
 
-      <motion.div
+      <m.div
         variants={container}
         initial="hidden"
         animate="show"
         className="text-center relative z-10 max-w-4xl mx-auto"
       >
-        <motion.h1
+        <m.h1
           variants={item}
           className="text-4xl sm:text-6xl md:text-8xl font-bold mb-4 sm:mb-6 relative tracking-tighter"
         >
@@ -83,7 +82,7 @@ const Home = () => {
               key={word}
               className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]"
             >
-              <motion.span
+              <m.span
                 className="inline-block"
                 initial={{ y: "115%" }}
                 animate={{ y: "0%" }}
@@ -91,27 +90,27 @@ const Home = () => {
               >
                 {word}
                 {index < NAME.length - 1 ? "\u00A0" : ""}
-              </motion.span>
+              </m.span>
             </span>
           ))}
-        </motion.h1>
+        </m.h1>
 
-        <motion.h2
+        <m.h2
           variants={item}
           className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 relative tracking-tighter"
         >
           I design &amp; code for web
-        </motion.h2>
+        </m.h2>
 
-        <motion.p
+        <m.p
           variants={item}
           className="text-lg sm:text-xl md:text-2xl text-gray-400 mb-4 sm:mb-5 max-w-2xl mx-auto px-2 sm:px-4"
         >
           Front-end developer and interface designer crafting clear, confident
           products where design, motion and code pull in the same direction.
-        </motion.p>
+        </m.p>
 
-        <motion.div
+        <m.div
           variants={item}
           className="flex flex-col items-center gap-4 sm:gap-6"
         >
@@ -152,13 +151,13 @@ const Home = () => {
               )}
             </div>
           </button>
-        </motion.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           variants={container}
           className="grid grid-cols-3 sm:flex justify-center gap-2 sm:gap-4 mt-8 sm:mt-11 w-full sm:max-w-none mx-auto"
         >
-          <motion.a
+          <m.a
             variants={item}
             href={CONTACT_INFO.github}
             target="_blank"
@@ -181,9 +180,9 @@ const Home = () => {
                 GitHub Projects
               </span>
             </span>
-          </motion.a>
+          </m.a>
 
-          <motion.a
+          <m.a
             variants={item}
             href={CONTACT_INFO.telegram}
             target="_blank"
@@ -206,9 +205,9 @@ const Home = () => {
                 Telegram
               </span>
             </span>
-          </motion.a>
+          </m.a>
 
-          <motion.a
+          <m.a
             variants={item}
             href={CONTACT_INFO.instagram}
             target="_blank"
@@ -231,9 +230,9 @@ const Home = () => {
                 Instagram
               </span>
             </span>
-          </motion.a>
-        </motion.div>
-      </motion.div>
+          </m.a>
+        </m.div>
+      </m.div>
     </div>
   );
 };

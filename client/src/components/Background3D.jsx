@@ -94,7 +94,7 @@ const Background3D = ({
       if (!containerRef.current) return;
 
       const renderer = new Renderer({
-        dpr: Math.min(window.devicePixelRatio, 2),
+        dpr: Math.min(window.devicePixelRatio, 1),
         alpha: true,
       });
       rendererRef.current = renderer;
@@ -220,7 +220,7 @@ void main() {
 
       const updatePlacement = () => {
         if (!containerRef.current || !renderer) return;
-        renderer.dpr = Math.min(window.devicePixelRatio, 2);
+        renderer.dpr = Math.min(window.devicePixelRatio, 1);
         const { clientWidth: wCSS, clientHeight: hCSS } = containerRef.current;
         renderer.setSize(wCSS, hCSS);
         const dpr = renderer.dpr;
@@ -232,37 +232,14 @@ void main() {
         uniforms.rayDir.value = dir;
       };
 
-      // The rays drift slowly; 30fps is visually identical and halves the
-      // amount of work that glass surfaces have to re-sample every frame.
-      const FRAME_MS = 1000 / 30;
-      let lastFrame = -FRAME_MS;
-
-      const loop = (t) => {
+      // Bake a single shader frame and let the compositor animate it.
+      // Running this fragment shader every frame is by far the most
+      // expensive work on the page; a slow CSS transform on the baked
+      // canvas keeps the rays alive at almost zero cost.
+      const renderFrame = (time) => {
         if (!rendererRef.current || !uniformsRef.current || !meshRef.current)
           return;
-
-        animationIdRef.current = requestAnimationFrame(loop);
-
-        if (document.hidden || t - lastFrame < FRAME_MS) return;
-        if (document.documentElement.classList.contains("is-scrolling")) return;
-        lastFrame = t;
-
-        uniforms.iTime.value = t * 0.001;
-
-        if (followMouse && mouseInfluence > 0.0) {
-          const smoothing = 0.92;
-          smoothMouseRef.current.x =
-            smoothMouseRef.current.x * smoothing +
-            mouseRef.current.x * (1 - smoothing);
-          smoothMouseRef.current.y =
-            smoothMouseRef.current.y * smoothing +
-            mouseRef.current.y * (1 - smoothing);
-          uniforms.mousePos.value = [
-            smoothMouseRef.current.x,
-            smoothMouseRef.current.y,
-          ];
-        }
-
+        uniforms.iTime.value = time * 0.001;
         try {
           renderer.render({ scene: mesh });
         } catch (error) {
@@ -270,16 +247,22 @@ void main() {
         }
       };
 
-      window.addEventListener("resize", updatePlacement);
+      const paint = () => {
+        renderFrame(performance.now());
+        renderer.gl.canvas.classList.add("rays-baked");
+      };
+
+      const onResize = () => {
+        updatePlacement();
+        paint();
+      };
+
+      window.addEventListener("resize", onResize);
       updatePlacement();
-      animationIdRef.current = requestAnimationFrame(loop);
+      paint();
 
       cleanupFunctionRef.current = () => {
-        if (animationIdRef.current) {
-          cancelAnimationFrame(animationIdRef.current);
-          animationIdRef.current = null;
-        }
-        window.removeEventListener("resize", updatePlacement);
+        window.removeEventListener("resize", onResize);
         try {
           const loseContextExt = renderer.gl.getExtension("WEBGL_lose_context");
           loseContextExt?.loseContext();
@@ -339,6 +322,14 @@ void main() {
     const { anchor, dir } = getAnchorAndDir(raysOrigin, wCSS * dpr, hCSS * dpr);
     u.rayPos.value = anchor;
     u.rayDir.value = dir;
+
+    if (meshRef.current) {
+      try {
+        renderer.render({ scene: meshRef.current });
+      } catch {
+        // ignore one-off render issues
+      }
+    }
   }, [
     raysColor,
     raysSpeed,

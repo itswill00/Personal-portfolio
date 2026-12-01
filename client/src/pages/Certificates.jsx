@@ -5,7 +5,7 @@ import dockerPdf from "@/assets/files/certificates_pdf/docker_fundamentals.pdf";
 import javascriptPdf from "@/assets/files/certificates_pdf/javascript.pdf";
 import pythonPdf from "@/assets/files/certificates_pdf/python.pdf";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Award, Calendar, ExternalLink } from "lucide-react";
 
 const certificates = [
@@ -80,7 +80,7 @@ const Certificates = () => {
   return (
     <div className="min-h-screen pt-20 px-4 max-w-6xl mx-auto pb-20">
       <ScrollAnimation>
-        <motion.div
+        <m.div
           className="flex items-center gap-3 mb-12"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
@@ -88,7 +88,7 @@ const Certificates = () => {
         >
           <Award className="w-8 h-8" />
           <h2 className="text-4xl font-bold gradient-text">Certificates</h2>
-        </motion.div>
+        </m.div>
       </ScrollAnimation>
 
       <div className="grid md:grid-cols-2 gap-6">

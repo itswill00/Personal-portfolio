@@ -1,6 +1,6 @@
 import profileImg from "@/assets/profile/profile.jpg";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Briefcase, Code2, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -41,9 +41,9 @@ const About = () => {
   return (
     <div className="min-h-screen pt-20 px-4 max-w-4xl mx-auto pb-20">
       <ScrollAnimation>
-        <motion.h2 className="text-4xl font-bold mb-8 gradient-text">
+        <m.h2 className="text-4xl font-bold mb-8 gradient-text">
           About Me
-        </motion.h2>
+        </m.h2>
       </ScrollAnimation>
 
       <div className="grid md:grid-cols-2 gap-8">
@@ -98,13 +98,13 @@ const About = () => {
             </h3>
             <ul className="list-none space-y-3">
               {quickFacts.map((fact) => (
-                <motion.li
+                <m.li
                   key={fact}
                   className="flex items-center space-x-2 text-gray-300"
                 >
                   <span className="w-2 h-2 bg-white rounded-full" />
                   <span>{fact}</span>
-                </motion.li>
+                </m.li>
               ))}
             </ul>
           </div>
