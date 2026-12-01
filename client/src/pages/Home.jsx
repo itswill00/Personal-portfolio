@@ -1,4 +1,3 @@
-import cvPdf from "@/assets/files/cv_pdf/Niladri_Chatterjee(CV).pdf";
 import { VercelLogo } from "@/components/TechLogos";
 import { CONTACT_INFO } from "@/config/contact";
 import { fetcher, formatRepoCount, isTouchDevice } from "@/utils/helpers";
@@ -6,17 +5,16 @@ import { motion } from "framer-motion";
 import {
   Check,
   Copy,
-  FileDown,
   Github,
-  Linkedin,
-  MessageCircle,
+  Send,
+  Instagram,
   User,
 } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import useSWR from "swr";
 
-const GITHUB_API = `https://api.github.com/users/${import.meta.env.VITE_GITHUB_USERNAME || "niladri-1"}`;
+const GITHUB_API = `https://api.github.com/users/${import.meta.env.VITE_GITHUB_USERNAME || "itswill00"}`;
 
 const Home = () => {
   const [copied, setCopied] = useState(false);
@@ -57,7 +55,7 @@ const Home = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          Niladri Chatterjee
+          Hans
         </motion.h1>
 
         <motion.h2
@@ -75,8 +73,9 @@ const Home = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          Software Developer specializing in Full Stack Development with
-          expertise in React.js, Node.js and modern Web Technologies.
+          Front-end developer and interface designer crafting clear,
+          confident products where design, motion and code pull in the same
+          direction.
         </motion.p>
 
         <motion.div
@@ -86,15 +85,6 @@ const Home = () => {
           transition={{ duration: 0.8, delay: 0.4 }}
         >
           <div className="flex justify-center space-x-3 sm:space-x-4">
-            <a
-              href={cvPdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-white text-black rounded-full text-sm sm:text-base font-medium hover:bg-gray-100 transition-colors flex items-center gap-2"
-            >
-              <FileDown className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-              Download CV
-            </a>
             <Link
               to="/about"
               className="px-4 sm:px-6 py-2.5 sm:py-3 bg-white/10 text-white rounded-full text-sm sm:text-base font-medium hover:bg-white/20 transition-colors flex items-center gap-2"
@@ -159,34 +149,34 @@ const Home = () => {
           </motion.a>
 
           <motion.a
-            href={CONTACT_INFO.linkedin}
+            href={CONTACT_INFO.telegram}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center group w-full"
             whileHover={{ y: -2 }}
-            aria-label="Visit LinkedIn profile"
+            aria-label="Message on Telegram"
           >
             <div className="p-3 rounded-xl transition-colors mb-2 w-full max-w-[200px]">
-              <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
+              <Send className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
             </div>
             <span className="text-base sm:text-lg font-semibold">
-              {CONTACT_INFO.linkedInFollowers}
+              {CONTACT_INFO.telegramHandle}
             </span>
             <span className="text-xs sm:text-sm text-gray-400">
-              LinkedIn Followers
+              Telegram
             </span>
           </motion.a>
 
           <motion.a
-            href={`https://wa.me/${CONTACT_INFO.whatsapp}`}
+            href={CONTACT_INFO.instagram}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center group w-full"
             whileHover={{ y: -2 }}
-            aria-label="Contact via WhatsApp"
+            aria-label="Instagram profile"
           >
             <div className="p-3 rounded-xl transition-colors mb-2 w-full max-w-[200px]">
-              <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
+              <Instagram className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
             </div>
             <span className="text-base sm:text-lg font-semibold">24x7</span>
             <span className="text-xs sm:text-sm text-gray-400">

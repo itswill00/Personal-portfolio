@@ -15,7 +15,7 @@ const NotFound = () => {
             transition={{ duration: 0.5 }}
           >
             <motion.div
-              className="text-[12rem] font-bold leading-none gradient-text"
+              className="text-[clamp(6rem,30vw,12rem)] font-bold leading-none gradient-text"
               animate={{ y: [0, -20, 0], rotate: [0, -5, 5, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
@@ -48,7 +48,7 @@ const NotFound = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
           >
-            Oops! The page you're looking for seems to have vanished into the
+            Oops! The page you&apos;re looking for seems to have vanished into the
             digital void.
           </motion.p>
         </ScrollAnimation>

@@ -68,3 +68,7 @@ body {
 	z-index: -1;
 	overflow: hidden;
 }
+html,
+body {
+  overflow-x: hidden;
+}

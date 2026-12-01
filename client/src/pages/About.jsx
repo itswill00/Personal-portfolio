@@ -1,25 +1,24 @@
-import cvPdf from "@/assets/files/cv_pdf/Niladri_Chatterjee(CV).pdf";
 import profileImg from "@/assets/profile/profile.jpg";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import { motion } from "framer-motion";
-import { Briefcase, Code2, Globe, GraduationCap } from "lucide-react";
+import { Briefcase, Code2, Globe } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const achievements = [
   {
     icon: <Code2 className="w-6 h-6" />,
     title: "10+ Projects",
-    description: "Completed full-stack web applications",
+    description: "Interfaces, dashboards and tools shipped",
   },
   {
     icon: <Briefcase className="w-6 h-6" />,
-    title: "3+ Internships",
-    description: "Professional work experience",
+    title: "Design + Code",
+    description: "From first wireframe to production build",
   },
   {
-    icon: <GraduationCap className="w-6 h-6" />,
-    title: "8.48 CGPA",
-    description: "Academic excellence",
+    icon: <Globe className="w-6 h-6" />,
+    title: "Open Source",
+    description: "Building in public on GitHub",
   },
 ];
 
@@ -33,9 +32,9 @@ const interests = [
 ];
 
 const quickFacts = [
-  "Based in Kolkata, WB, India",
-  "B.Tech in Computer Science",
-  "CGPA: 8.48",
+  "Based in Surabaya, Indonesia",
+  "Front-end development & UI/UX design",
+  "Working in WIB (UTC+7)",
 ];
 
 const About = () => {
@@ -52,34 +51,44 @@ const About = () => {
           <div className="aspect-square overflow-hidden rounded-2xl">
             <img
               src={profileImg}
-              alt="Niladri Chatterjee"
+              alt="Hans"
               width={600}
               height={600}
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
             />
           </div>
+          <p className="mt-3 text-[11px] tracking-wide text-gray-500">
+            Photo:{" "}
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_at_Irving_Plaza.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-gray-700 underline-offset-2 hover:text-gray-300"
+            >
+              petercruise
+            </a>{" "}
+            · CC BY 2.0
+          </p>
         </ScrollAnimation>
 
         <ScrollAnimation className="space-y-6">
           <div className="space-y-4">
             <p className="text-gray-300 leading-relaxed">
-              Hi! I'm a passionate full-stack developer with expertise in
-              building modern web applications. My journey in tech started
-              during my college years, where I discovered my love for creating
-              innovative solutions through code.
+              Hi, I&apos;m Hans, a front-end developer and interface designer.
+              I care about the details that make a product feel inevitable:
+              the type scale, the spacing, the timing of a transition, and the
+              code underneath it all.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              I completed my B.Tech in Computer Science, maintaining a strong
-              academic record while actively engaging in real-world projects and
-              internships. This blend of theoretical knowledge and practical
-              experience has shaped my approach to problem-solving and software
-              development.
+              I work end to end: research and wireframes first, then a design
+              system, then a clean, accessible build. I like projects where the
+              design and the implementation are one conversation instead of two
+              handoffs.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              I specialize in React, Node.js, and modern web technologies, with
-              a keen interest in creating performant and user-friendly
-              applications. My experience includes working with various startups
-              and contributing to open-source projects.
+              These days I build with React, modern CSS and a bit of motion,
+              with performance and accessibility treated as part of the design
+              rather than a checklist at the end.
             </p>
           </div>
 
@@ -101,14 +110,6 @@ const About = () => {
           </div>
 
           <div className="flex justify-start space-x-4">
-            <a
-              href={cvPdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 bg-white text-black rounded-full font-medium hover:bg-gray-100 transition-colors"
-            >
-              Download CV
-            </a>
             <Link
               to="/skills"
               className="px-6 py-3 bg-white/10 text-white rounded-full font-medium hover:bg-white/20 transition-colors"

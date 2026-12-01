@@ -77,7 +77,7 @@ const getChartData = (visitors, chartPeriod) => {
     });
     return buckets.map((value, h) => ({
       label: h % 4 === 0 ? fmtHour(h) : "",
-      fullLabel: `${fmtHour(h)} – ${fmtHour(h === 23 ? 0 : h + 1)}`,
+      fullLabel: `${fmtHour(h)} · ${fmtHour(h === 23 ? 0 : h + 1)}`,
       value,
     }));
   }

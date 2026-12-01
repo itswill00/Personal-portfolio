@@ -8,12 +8,12 @@ import { ExternalLink, Github } from "lucide-react";
 const projects = [
   {
     id: 1,
-    title: "E-Mail Spam Detector",
+    title: "Lumen · Mail Client",
     description:
-      "AI-powered Gmail client that detects spam, summarises emails, and lets you chat with your inbox — built with React, Node.js & Gemini API.",
+      "An inbox designed around triage: smart filters, one-line summaries and a keyboard-first reading flow, built with React and a Node API.",
     image: project4,
-    github: "https://github.com/niladri-1/EMail-Spam-Detector",
-    live: "https://spam-detector1.vercel.app",
+    github: "https://github.com/itswill00",
+    live: "",
     tags: [
       "MongoDB",
       "Express",
@@ -26,12 +26,12 @@ const projects = [
   },
   {
     id: 2,
-    title: "Book Store",
+    title: "Atlas · Book Store",
     description:
-      "A modern Book Management System built with the MERN stack (React 19 & Tailwind 4.0). Features secure JWT authentication, protected routes, and full CRUD functionality.",
+      "A book management interface with secure auth, protected routes and full CRUD, a study in making dense forms feel effortless.",
     image: project3,
-    github: "https://github.com/niladri-1/Bookstore-Auth-MERN",
-    live: "https://curd-auth-app.vercel.app",
+    github: "https://github.com/itswill00",
+    live: "",
     tags: [
       "MongoDB",
       "Express",
@@ -45,22 +45,22 @@ const projects = [
   },
   {
     id: 3,
-    title: "NetScan-Pro",
+    title: "Trace · Network Toolkit",
     description:
-      "Bash-based network scanning tool that provides live host discovery, port scanning, traceroute, and ping tests, featuring visually appealing ASCII banners and 80+ stars on GitHub.",
+      "A command-line network toolkit: host discovery, port scanning and traceroute, with output designed to be read at a glance.",
     image: project2,
-    github: "https://github.com/niladri-1/NetScan-Pro",
+    github: "https://github.com/itswill00",
     live: "",
     tags: ["Linux", "Bash", "Networking", "Monitoring", "NMAP", "Scripting"],
   },
   {
     id: 4,
-    title: "Student Portfolio",
+    title: "Nova · Start Page",
     description:
-      "A professional portfolio template for engineering students. Easy to set up, fully customizable, and perfect for showcasing projects and skills.",
+      "A browser start page built for focus: shortcuts, live weather and search in one calm dashboard, with a layout that adapts to any screen.",
     image: project1,
-    github: "https://github.com/niladri-1/Frontend-develope-portfolio",
-    live: "https://techfolio1.vercel.app",
+    github: "https://github.com/itswill00",
+    live: "",
     tags: ["Next", "Tailwind CSS", "TypeScript", "ThreeJS", "Responsive"],
   },
 ];

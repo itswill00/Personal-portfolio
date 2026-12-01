@@ -7,11 +7,8 @@ import SearchDialog from "./SearchDialog";
 const navLinks = [
   { path: "/", label: "Home" },
   { path: "/about", label: "About" },
-  { path: "/education", label: "Education" },
-  { path: "/experience", label: "Experience" },
   { path: "/skills", label: "Skills" },
   { path: "/projects", label: "Projects" },
-  { path: "/certificates", label: "Certificates" },
   { path: "/contact", label: "Contact" },
 ];
 
@@ -48,20 +45,20 @@ const Navbar = () => {
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center">
-            {/* Left — Logo */}
+            {/* Left · Logo */}
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center space-x-3">
                 <Code2 className="w-8 h-8 text-white" aria-hidden="true" />
-                <span className="text-xl font-bold text-white">Niladri</span>
+                <span className="text-xl font-bold text-white">Hans</span>
               </Link>
             </div>
 
-            {/* Center — Full search bar (lg+ only) */}
+            {/* Center · Full search bar (lg+ only) */}
             <div className="hidden lg:flex flex-1 justify-center">
               <SearchDialog />
             </div>
 
-            {/* Right — Nav links (md+) */}
+            {/* Right · Nav links (md+) */}
             <div className="hidden md:flex flex-shrink-0 items-center space-x-1 ml-auto lg:ml-0">
               {navLinks.map((link) => (
                 <Link
@@ -80,13 +77,13 @@ const Navbar = () => {
                 </Link>
               ))}
 
-              {/* Icon-only search for md–lg range */}
+              {/* Icon-only search for md-lg range */}
               <div className="lg:hidden ml-1">
                 <SearchDialog iconOnly />
               </div>
             </div>
 
-            {/* Mobile — Search icon + Hamburger (below md) */}
+            {/* Mobile · Search icon + Hamburger (below md) */}
             <div className="flex md:hidden items-center ml-auto">
               <SearchDialog iconOnly />
               <button

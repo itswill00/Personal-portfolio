@@ -5,13 +5,12 @@ import {
   Clock,
   Edit2,
   Github,
-  Linkedin,
+  Instagram,
   Mail,
   MapPin,
-  MessageCircle,
   MessageSquare,
-  Phone,
   Send,
+  Send as SendIcon,
   Timer,
   X,
 } from "lucide-react";
@@ -47,7 +46,14 @@ const Contact = () => {
 
   const sendToAPI = async (data) => {
     if (!API_URL) {
-      setSubmitStatus("error");
+      // No backend attached: fall back to a pre-filled email so the form
+      // still works on a purely static deployment.
+      const subject = encodeURIComponent(data.subject || "Hello Hans");
+      const body = encodeURIComponent(
+        `${data.message}\n\n${data.name} (${data.email})`
+      );
+      window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
+      setSubmitStatus("success");
       return;
     }
     setIsSubmitting(true);
@@ -147,10 +153,10 @@ const Contact = () => {
       link: `mailto:${CONTACT_INFO.email}`,
     },
     {
-      icon: <Phone className="w-5 h-5" />,
-      label: "Phone",
-      value: CONTACT_INFO.phone,
-      link: `tel:${CONTACT_INFO.phoneRaw}`,
+      icon: <Send className="w-5 h-5" />,
+      label: "Telegram",
+      value: CONTACT_INFO.telegramHandle,
+      link: CONTACT_INFO.telegram,
     },
     {
       icon: <MapPin className="w-5 h-5" />,
@@ -171,14 +177,14 @@ const Contact = () => {
       link: CONTACT_INFO.github,
     },
     {
-      icon: <Linkedin className="w-5 h-5" />,
-      label: "LinkedIn",
-      link: CONTACT_INFO.linkedin,
+      icon: <SendIcon className="w-5 h-5" />,
+      label: "Telegram",
+      link: CONTACT_INFO.telegram,
     },
     {
-      icon: <MessageCircle className="w-5 h-5" />,
-      label: "WhatsApp",
-      link: `https://wa.me/${CONTACT_INFO.whatsapp}`,
+      icon: <Instagram className="w-5 h-5" />,
+      label: "Instagram",
+      link: CONTACT_INFO.instagram,
     },
   ];
 
@@ -308,7 +314,7 @@ const Contact = () => {
             </motion.div>
           </div>
 
-          {/* Right: form box — pending card lives inside here */}
+          {/* Right: form box · pending card lives inside here */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -407,7 +413,7 @@ const Contact = () => {
                   animate={{ opacity: 1, y: 0 }}
                   className="p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-sm"
                 >
-                  Message sent successfully! I'll get back to you soon.
+                  Message sent successfully! I&apos;ll get back to you soon.
                 </motion.div>
               )}
 
@@ -445,7 +451,7 @@ const Contact = () => {
                 )}
               </button>
 
-              {/* Pending card — inside the form box, below the button */}
+              {/* Pending card · inside the form box, below the button */}
               <AnimatePresence>
                 {pendingData && (
                   <motion.div
@@ -460,7 +466,7 @@ const Contact = () => {
                       <div className="flex items-center gap-2 text-amber-400">
                         <Timer className="w-4 h-4 shrink-0" />
                         <span className="text-sm font-medium">
-                          Sending in {countdown}s — you can still edit or cancel
+                          Sending in {countdown}s, you can still edit or cancel
                         </span>
                       </div>
                       <span className="text-amber-400 font-mono font-bold tabular-nums text-sm ml-2 shrink-0">

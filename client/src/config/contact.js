@@ -1,18 +1,17 @@
 export const CONTACT_INFO = {
-  email: "code.niladri@gmail.com",
-  phone: "+91 62965 54939",
-  phoneRaw: "+916296554939",
-  whatsapp: "+916296554939",
-  location: "Kolkata, West Bengal, India",
-  timezone: "IST (UTC+5:30)",
-  github: "https://github.com/niladri-1",
-  linkedin: "https://linkedin.com/in/niladri1",
-  twitter: "@niladri_dev",
-  linkedInFollowers: "4000+",
+  email: "mail@wldnanatayya.com",
+  location: "Surabaya, Indonesia",
+  timezone: "WIB (UTC+7)",
+  github: "https://github.com/itswill00",
+  instagram: "https://instagram.com/wldanatayya",
+  telegram: "https://t.me/noticesa",
+  telegramHandle: "@noticesa",
+  instagramHandle: "@wldanatayya",
+  githubFollowers: "Open source",
 };
 
 export const OFFICE_HOURS = {
-  weekday: "Monday - Friday: 9:00 AM - 6:00 PM (IST)",
-  saturday: "Saturday: 10:00 AM - 2:00 PM (IST)",
+  weekday: "Monday - Friday: 9:00 AM - 6:00 PM (WIB)",
+  saturday: "Saturday: 10:00 AM - 2:00 PM (WIB)",
   sunday: "Sunday: Closed",
 };

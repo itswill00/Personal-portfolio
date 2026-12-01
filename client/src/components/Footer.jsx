@@ -1,22 +1,18 @@
 import { CONTACT_INFO } from "@/config/contact";
-import { Code2, Github, Linkedin, Mail, Phone } from "lucide-react";
+import { Code2, Github, Instagram, Mail, Send } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const pageLinks = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
-  { name: "Education", path: "/education" },
-  { name: "Experience", path: "/experience" },
   { name: "Skills", path: "/skills" },
   { name: "Projects", path: "/projects" },
-  { name: "Certificates", path: "/certificates" },
   { name: "Contact", path: "/contact" },
-  { name: "Analytics", path: "/analytics" },
 ];
 
-const column1 = pageLinks.slice(0, 3);
-const column2 = pageLinks.slice(3, 6);
-const column3 = pageLinks.slice(6, 9);
+const column1 = pageLinks.slice(0, 2);
+const column2 = pageLinks.slice(2, 4);
+const column3 = pageLinks.slice(4, 5);
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -31,11 +27,11 @@ const Footer = () => {
             <Link to="/" className="flex items-center space-x-3">
               <Code2 className="w-8 h-8 text-white" aria-hidden="true" />
               <span className="text-xl font-bold text-white">
-                Niladri Chatterjee
+                Hans
               </span>
             </Link>
             <p className="text-sm text-gray-400">
-              Software Developer based in Kolkata, WB, India.
+              Front-end developer & interface designer based in Surabaya, Indonesia.
             </p>
           </div>
 
@@ -46,20 +42,10 @@ const Footer = () => {
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
                   className="text-sm text-gray-400 hover:text-white transition-colors flex items-center gap-2"
-                  aria-label="Email Niladri Chatterjee"
+                  aria-label="Email Hans"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   {CONTACT_INFO.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`tel:${CONTACT_INFO.phoneRaw}`}
-                  className="text-sm text-gray-400 hover:text-white transition-colors flex items-center gap-2"
-                  aria-label="Call Niladri Chatterjee"
-                >
-                  <Phone className="w-4 h-4" aria-hidden="true" />
-                  {CONTACT_INFO.phone}
                 </a>
               </li>
             </ul>
@@ -117,13 +103,22 @@ const Footer = () => {
                 <Github className="w-5 h-5" aria-hidden="true" />
               </a>
               <a
-                href={CONTACT_INFO.linkedin}
+                href={CONTACT_INFO.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-colors"
-                aria-label="LinkedIn profile"
+                aria-label="Telegram"
               >
-                <Linkedin className="w-5 h-5" aria-hidden="true" />
+                <Send className="w-5 h-5" aria-hidden="true" />
+              </a>
+              <a
+                href={CONTACT_INFO.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-white transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-5 h-5" aria-hidden="true" />
               </a>
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
@@ -139,7 +134,7 @@ const Footer = () => {
         <div className="border-t border-white/10 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-sm text-gray-400">
-              © {currentYear} Niladri Chatterjee. All rights reserved.
+              © {currentYear} Hans. All rights reserved.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <span className="text-sm text-gray-400 flex items-center gap-2">
@@ -151,7 +146,7 @@ const Footer = () => {
                 >
                   <path d="M12 1L24 22H0L12 1Z" />
                 </svg>
-                Niladri's Portfolio
+                Hans · Portfolio
               </span>
             </div>
           </div>
