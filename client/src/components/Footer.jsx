@@ -10,145 +10,123 @@ const pageLinks = [
   { name: "Contact", path: "/contact" },
 ];
 
-const column1 = pageLinks.slice(0, 2);
-const column2 = pageLinks.slice(2, 4);
-const column3 = pageLinks.slice(4, 5);
+const columns = [
+  pageLinks.slice(0, 2),
+  pageLinks.slice(2, 4),
+  pageLinks.slice(4, 5),
+];
+
+const socials = [
+  { href: CONTACT_INFO.github, label: "GitHub profile", Icon: Github },
+  { href: CONTACT_INFO.telegram, label: "Telegram", Icon: Send },
+  { href: CONTACT_INFO.instagram, label: "Instagram", Icon: Instagram },
+  { href: `mailto:${CONTACT_INFO.email}`, label: "Email", Icon: Mail },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-24">
+    <footer className="relative mt-20 sm:mt-24">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 py-12">
-          <div className="space-y-4">
-            <Link to="/" className="flex items-center space-x-3">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 py-10 sm:py-12 text-center md:text-left">
+          {/* Brand */}
+          <div className="space-y-3">
+            <Link
+              to="/"
+              className="flex items-center justify-center md:justify-start space-x-3"
+            >
               <Code2 className="w-8 h-8 text-white" aria-hidden="true" />
-              <span className="text-xl font-bold text-white">
-                Wildhan
-              </span>
+              <span className="text-xl font-bold text-white">Wildhan</span>
             </Link>
-            <p className="text-sm text-gray-400">
-              Front-end developer & interface designer based in Ngawi, East Java, Indonesia.
+            <p className="text-sm text-gray-400 max-w-xs mx-auto md:mx-0">
+              Front-end developer &amp; interface designer based in Ngawi, East
+              Java, Indonesia.
             </p>
           </div>
 
-          <div className="space-y-4">
+          {/* Contact */}
+          <div className="space-y-3">
             <h3 className="text-sm font-semibold text-white">Contact</h3>
-            <ul className="space-y-3">
+            <ul className="space-y-2.5">
               <li>
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
-                  className="text-sm text-gray-400 hover:text-white transition-colors flex items-center gap-2"
+                  className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
                   aria-label="Email Wildhan"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   {CONTACT_INFO.email}
                 </a>
               </li>
+              <li>
+                <a
+                  href={CONTACT_INFO.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                  {CONTACT_INFO.telegramHandle}
+                </a>
+              </li>
             </ul>
           </div>
 
-          <div className="space-y-4">
+          {/* Quick links */}
+          <div className="space-y-3">
             <h3 className="text-sm font-semibold text-white">Quick Links</h3>
-            <div className="grid grid-cols-3 gap-x-6 gap-y-3">
-              <div>
-                {column1.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className="block text-sm text-gray-400 hover:text-white transition-colors mb-2"
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </div>
-              <div>
-                {column2.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className="block text-sm text-gray-400 hover:text-white transition-colors mb-2"
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </div>
-              <div>
-                {column3.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className="block text-sm text-gray-400 hover:text-white transition-colors mb-2"
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </div>
+            <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2">
+              {columns.flat().map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                >
+                  {link.name}
+                </Link>
+              ))}
             </div>
           </div>
 
-          <div className="space-y-4">
+          {/* Social */}
+          <div className="space-y-3">
             <h3 className="text-sm font-semibold text-white">Social</h3>
-            <div className="flex space-x-4">
-              <a
-                href={CONTACT_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors"
-                aria-label="GitHub profile"
-              >
-                <Github className="w-5 h-5" aria-hidden="true" />
-              </a>
-              <a
-                href={CONTACT_INFO.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors"
-                aria-label="Telegram"
-              >
-                <Send className="w-5 h-5" aria-hidden="true" />
-              </a>
-              <a
-                href={CONTACT_INFO.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-400 hover:text-white transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-5 h-5" aria-hidden="true" />
-              </a>
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="text-gray-400 hover:text-white transition-colors"
-                aria-label="Email"
-              >
-                <Mail className="w-5 h-5" aria-hidden="true" />
-              </a>
+            <div className="flex items-center justify-center md:justify-start gap-5">
+              {socials.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                  className="text-gray-400 hover:text-white transition-colors"
+                  aria-label={label}
+                >
+                  <Icon className="w-5 h-5" aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
         <div className="border-t border-white/10 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-sm text-gray-400">
+          <div className="flex flex-col items-center justify-center gap-3 md:flex-row md:justify-between">
+            <p className="text-sm text-gray-400 text-center md:text-left">
               © {currentYear} Muhammad Wildhan Anatayya. All rights reserved.
             </p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
-              <span className="text-sm text-gray-400 flex items-center gap-2">
-                <svg
-                  className="w-3 h-3"
-                  fill="currentColor"
-                  viewBox="0 0 32 32"
-                  aria-hidden="true"
-                >
-                  <path d="M12 1L24 22H0L12 1Z" />
-                </svg>
-                Wildhan · Portfolio
-              </span>
-            </div>
+            <span className="text-sm text-gray-400 flex items-center gap-2">
+              <svg
+                className="w-3 h-3"
+                fill="currentColor"
+                viewBox="0 0 32 32"
+                aria-hidden="true"
+              >
+                <path d="M12 1L24 22H0L12 1Z" />
+              </svg>
+              Wildhan · Portfolio
+            </span>
           </div>
         </div>
       </div>
