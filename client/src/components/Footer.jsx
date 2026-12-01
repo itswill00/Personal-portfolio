@@ -20,7 +20,6 @@ const socials = [
   { href: CONTACT_INFO.github, label: "GitHub profile", Icon: Github },
   { href: CONTACT_INFO.telegram, label: "Telegram", Icon: Send },
   { href: CONTACT_INFO.instagram, label: "Instagram", Icon: Instagram },
-  { href: `mailto:${CONTACT_INFO.email}`, label: "Email", Icon: Mail },
 ];
 
 const Footer = () => {
@@ -59,17 +58,6 @@ const Footer = () => {
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   {CONTACT_INFO.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={CONTACT_INFO.telegram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
-                >
-                  <Send className="w-4 h-4" aria-hidden="true" />
-                  {CONTACT_INFO.telegramHandle}
                 </a>
               </li>
             </ul>
