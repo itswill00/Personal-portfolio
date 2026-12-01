@@ -3,13 +3,13 @@ export const searchData = [
     title: "Home",
     description: "Go to the welcome page",
     path: "/",
-    keywords: ["home", "start", "welcome", "portfolio", "hans", "front-end developer", "designer"],
+    keywords: ["home", "start", "welcome", "portfolio", "wildhan", "front-end developer", "designer"],
   },
   {
     title: "About",
     description: "Learn more about me and how I work",
     path: "/about",
-    keywords: ["about", "background", "bio", "profile", "designer", "developer", "surabaya"],
+    keywords: ["about", "background", "bio", "profile", "designer", "developer", "ngawi"],
   },
   {
     title: "Skills",
@@ -21,7 +21,7 @@ export const searchData = [
     title: "Projects",
     description: "Selected work and case studies",
     path: "/projects",
-    keywords: ["projects", "work", "case study", "portfolio", "nova", "relay", "atlas", "lumen"],
+    keywords: ["projects", "work", "case study", "portfolio", "github", "android", "web"],
   },
   {
     title: "Contact",
