@@ -1,132 +1,221 @@
-import project1 from "@/assets/projects_img/project-1.png";
-import project2 from "@/assets/projects_img/project-2.png";
-import project3 from "@/assets/projects_img/project-3.png";
-import project4 from "@/assets/projects_img/project-4.png";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
-import { ExternalLink, Github } from "lucide-react";
+import { fetcher } from "@/utils/helpers";
+import { ExternalLink, Github, Star } from "lucide-react";
+import useSWR from "swr";
 
-const projects = [
+const USER = import.meta.env.VITE_GITHUB_USERNAME || "itswill00";
+const REPOS_API = `https://api.github.com/users/${USER}/repos?per_page=100&sort=updated`;
+
+const EXCLUDED = new Set([USER.toLowerCase(), "personal-portfolio"]);
+
+const LANG_COLOR = {
+  JavaScript: "#f1e05a",
+  TypeScript: "#3178c6",
+  Rust: "#dea584",
+  Kotlin: "#A97BFF",
+  Java: "#b07219",
+  Python: "#3572A5",
+  Shell: "#89e051",
+  HTML: "#e34c26",
+  CSS: "#563d7c",
+  C: "#555555",
+  "C++": "#f34b7d",
+  Go: "#00ADD8",
+  Dart: "#00B4AB",
+  Vue: "#41b883",
+  Svelte: "#ff3e00",
+  Swift: "#F05138",
+};
+
+const FALLBACK = [
   {
-    id: 1,
-    title: "Lumen · Mail Client",
+    id: "tanzanite-ubuntu-touch",
+    name: "tanzanite-ubuntu-touch",
     description:
-      "An inbox designed around triage: smart filters, one-line summaries and a keyboard-first reading flow, built with React and a Node API.",
-    image: project4,
-    github: "https://github.com/itswill00",
-    live: "",
-    tags: [
-      "MongoDB",
-      "Express",
-      "React",
-      "Node",
-      "JavaScript",
-      "Gmail API",
-      "OAuth2",
-    ],
+      "Ubuntu Touch 20.04 (Halium 12) build for Xiaomi Redmi Note 14 4G, ported to a mainline-friendly kernel.",
+    language: "Shell",
+    stargazers_count: 1,
+    topics: ["ubuntu-touch", "android", "kernel"],
+    html_url: "https://github.com/itswill00/tanzanite-ubuntu-touch",
+    homepage: "",
   },
   {
-    id: 2,
-    title: "Atlas · Book Store",
+    id: "instagrampatchxposed",
+    name: "InstagramPatchXposed",
     description:
-      "A book management interface with secure auth, protected routes and full CRUD, a study in making dense forms feel effortless.",
-    image: project3,
-    github: "https://github.com/itswill00",
-    live: "",
-    tags: [
-      "MongoDB",
-      "Express",
-      "React",
-      "Node",
-      "Tailwind",
-      "JWT",
-      "Bcrypt",
-      "REST API",
-    ],
+      "LSPosed module for Instagram: privacy, clean links and media features without the clutter.",
+    language: "Java",
+    stargazers_count: 0,
+    topics: ["lsposed", "xposed", "android"],
+    html_url: "https://github.com/itswill00/InstagramPatchXposed",
+    homepage: "",
   },
   {
-    id: 3,
-    title: "Trace · Network Toolkit",
+    id: "nexavpn",
+    name: "nexavpn",
     description:
-      "A command-line network toolkit: host discovery, port scanning and traceroute, with output designed to be read at a glance.",
-    image: project2,
-    github: "https://github.com/itswill00",
-    live: "",
-    tags: ["Linux", "Bash", "Networking", "Monitoring", "NMAP", "Scripting"],
+      "Clean-room VPN client for Android built with Kotlin and Compose, with a FastAPI backend and WireGuard.",
+    language: "Kotlin",
+    stargazers_count: 0,
+    topics: ["android", "kotlin", "wireguard"],
+    html_url: "https://github.com/itswill00/nexavpn",
+    homepage: "",
   },
   {
-    id: 4,
-    title: "Nova · Start Page",
+    id: "hyperdl",
+    name: "HyperDL",
     description:
-      "A browser start page built for focus: shortcuts, live weather and search in one calm dashboard, with a layout that adapts to any screen.",
-    image: project1,
-    github: "https://github.com/itswill00",
-    live: "",
-    tags: ["Next", "Tailwind CSS", "TypeScript", "ThreeJS", "Responsive"],
+      "Minimalist social media downloader module for rooted Android devices with a Material interface.",
+    language: "Python",
+    stargazers_count: 0,
+    topics: ["android", "python", "material"],
+    html_url: "https://github.com/itswill00/HyperDL",
+    homepage: "",
   },
 ];
 
+const pickProjects = (repos) =>
+  repos
+    .filter((repo) => !repo.fork && !EXCLUDED.has(repo.name.toLowerCase()))
+    .sort((a, b) => {
+      if (b.stargazers_count !== a.stargazers_count) {
+        return b.stargazers_count - a.stargazers_count;
+      }
+      return new Date(b.pushed_at) - new Date(a.pushed_at);
+    })
+    .slice(0, 6);
+
+const RepoCard = ({ repo }) => {
+  const color = LANG_COLOR[repo.language] || "#7c6cff";
+  const tags = (repo.topics?.length ? repo.topics : [repo.language])
+    .filter(Boolean)
+    .slice(0, 4);
+  const initial = repo.name.replace(/[^a-zA-Z0-9]/g, "").charAt(0).toUpperCase();
+
+  return (
+    <div className="liquid-glass rounded-2xl overflow-hidden h-full flex flex-col group">
+      <div
+        className="relative h-36 flex items-center justify-center overflow-hidden"
+        style={{
+          background: `radial-gradient(120% 130% at 20% 0%, ${color}33, transparent 60%), linear-gradient(140deg, #121218, #0a0a0f)`,
+        }}
+      >
+        <span
+          className="text-6xl font-bold tracking-tight opacity-80 transition-transform duration-500 group-hover:scale-105"
+          style={{ color }}
+          aria-hidden="true"
+        >
+          {initial}
+        </span>
+        <div
+          className="absolute inset-x-0 bottom-0 h-px opacity-60"
+          style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }}
+        />
+      </div>
+
+      <div className="p-6 flex flex-col flex-grow">
+        <div className="flex items-start justify-between gap-3 mb-2">
+          <h3 className="text-lg font-semibold break-all">{repo.name}</h3>
+          {repo.stargazers_count > 0 && (
+            <span className="flex items-center gap-1 text-xs text-gray-400 shrink-0">
+              <Star className="w-3.5 h-3.5" aria-hidden="true" />
+              {repo.stargazers_count}
+            </span>
+          )}
+        </div>
+
+        <p className="text-sm text-gray-400 mb-4 flex-grow line-clamp-3">
+          {repo.description || "No description yet. Open the repo to see the code."}
+        </p>
+
+        <div className="flex flex-wrap gap-2 mb-4">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2 py-1 text-[11px] rounded-md bg-white/[0.06] border border-white/10 text-gray-300"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-4 text-sm">
+          <a
+            href={repo.html_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors"
+          >
+            <Github className="w-4 h-4" aria-hidden="true" />
+            <span>Code</span>
+          </a>
+          {repo.homepage && (
+            <a
+              href={repo.homepage}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-gray-300 hover:text-white transition-colors"
+            >
+              <ExternalLink className="w-4 h-4" aria-hidden="true" />
+              <span>Live</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Projects = () => {
+  const { data, error, isLoading } = useSWR(REPOS_API, fetcher, {
+    revalidateOnFocus: false,
+    dedupingInterval: 300000,
+    errorRetryCount: 2,
+  });
+
+  const repos = data ? pickProjects(data) : [];
+  const projects = repos.length ? repos : FALLBACK;
+
   return (
     <div className="min-h-screen pt-20 px-4 max-w-6xl mx-auto pb-20">
       <ScrollAnimation>
-        <h2 className="text-4xl font-bold mb-12 gradient-text">
+        <h2 className="text-4xl font-bold mb-3 gradient-text">
           Featured Projects
         </h2>
+        <p className="text-gray-400 mb-12">
+          Live from{" "}
+          <a
+            href={`https://github.com/${USER}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline decoration-gray-700 underline-offset-2 hover:text-white"
+          >
+            github.com/{USER}
+          </a>
+        </p>
       </ScrollAnimation>
+
+      {isLoading && !data && (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div
+              key={i}
+              className="liquid-glass rounded-2xl h-80 animate-pulse opacity-60"
+            />
+          ))}
+        </div>
+      )}
+
+      {error && !data && (
+        <p className="text-sm text-gray-500 mb-6">
+          Could not reach GitHub right now, showing a few highlights instead.
+        </p>
+      )}
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {projects.map((project) => (
-          <ScrollAnimation key={project.id}>
-            <div className="liquid-glass rounded-2xl overflow-hidden h-full flex flex-col">
-              <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                width={600}
-                height={300}
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-6 flex flex-col flex-grow">
-                <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
-                <p className="text-gray-400 mb-4 flex-grow">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-1 text-sm bg-purple-500/20 rounded"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="flex space-x-4">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center space-x-1 text-gray-300 hover:text-white transition-colors"
-                    >
-                      <Github className="w-4 h-4" />
-                      <span>Code</span>
-                    </a>
-                  )}
-                  {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center space-x-1 text-gray-300 hover:text-white transition-colors"
-                    >
-                      <ExternalLink className="w-4 h-4" />
-                      <span>Live</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </div>
+          <ScrollAnimation key={project.id || project.name}>
+            <RepoCard repo={project} />
           </ScrollAnimation>
         ))}
       </div>
