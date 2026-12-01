@@ -156,7 +156,7 @@ const Home = () => {
 
         <motion.div
           variants={container}
-          className="grid grid-cols-3 justify-items-center gap-6 mt-8 sm:mt-12 max-w-xs sm:max-w-none mx-auto"
+          className="flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 mt-8 sm:mt-11 max-w-md sm:max-w-none mx-auto"
         >
           <motion.a
             variants={item}
@@ -164,20 +164,22 @@ const Home = () => {
             target="_blank"
             rel="noopener noreferrer"
             data-lens
-            className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
+            className="liquid-glass flex flex-row items-center gap-3 w-full rounded-2xl px-4 py-3.5 text-left group"
             whileHover={{ y: -3, scale: 1.01 }}
             whileTap={{ scale: 0.985 }}
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
             aria-label="Visit GitHub profile"
           >
-            <div className="p-3 rounded-xl transition-colors mb-2 w-full max-w-[200px]">
-              <Github className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
+            <div className="p-2.5 rounded-xl bg-white/[0.04] shrink-0 transition-colors">
+              <Github className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
             </div>
-            <span className="text-base sm:text-lg font-semibold">
-              {displayRepos}
-            </span>
-            <span className="text-xs sm:text-sm text-gray-400">
-              GitHub Projects
+            <span className="flex min-w-0 flex-col leading-tight">
+              <span className="text-sm sm:text-base font-semibold truncate">
+                {displayRepos}
+              </span>
+              <span className="text-xs text-gray-400 truncate">
+                GitHub Projects
+              </span>
             </span>
           </motion.a>
 
@@ -187,19 +189,21 @@ const Home = () => {
             target="_blank"
             rel="noopener noreferrer"
             data-lens
-            className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
+            className="liquid-glass flex flex-row items-center gap-3 w-full rounded-2xl px-4 py-3.5 text-left group"
             whileHover={{ y: -3, scale: 1.01 }}
             whileTap={{ scale: 0.985 }}
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
             aria-label="Message on Telegram"
           >
-            <div className="p-3 rounded-xl transition-colors mb-2 w-full max-w-[200px]">
-              <Send className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
+            <div className="p-2.5 rounded-xl bg-white/[0.04] shrink-0 transition-colors">
+              <Send className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
             </div>
-            <span className="text-base sm:text-lg font-semibold">
-              {CONTACT_INFO.telegramHandle}
+            <span className="flex min-w-0 flex-col leading-tight">
+              <span className="text-sm sm:text-base font-semibold truncate">
+                {CONTACT_INFO.telegramHandle}
+              </span>
+              <span className="text-xs text-gray-400 truncate">Telegram</span>
             </span>
-            <span className="text-xs sm:text-sm text-gray-400">Telegram</span>
           </motion.a>
 
           <motion.a
@@ -208,19 +212,21 @@ const Home = () => {
             target="_blank"
             rel="noopener noreferrer"
             data-lens
-            className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
+            className="liquid-glass flex flex-row items-center gap-3 w-full rounded-2xl px-4 py-3.5 text-left group"
             whileHover={{ y: -3, scale: 1.01 }}
             whileTap={{ scale: 0.985 }}
             transition={{ type: "spring", stiffness: 320, damping: 24 }}
             aria-label="Instagram profile"
           >
-            <div className="p-3 rounded-xl transition-colors mb-2 w-full max-w-[200px]">
-              <Instagram className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
+            <div className="p-2.5 rounded-xl bg-white/[0.04] shrink-0 transition-colors">
+              <Instagram className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
             </div>
-            <span className="text-base sm:text-lg font-semibold">
-              {CONTACT_INFO.instagramHandle}
+            <span className="flex min-w-0 flex-col leading-tight">
+              <span className="text-sm sm:text-base font-semibold truncate">
+                {CONTACT_INFO.instagramHandle}
+              </span>
+              <span className="text-xs text-gray-400 truncate">Instagram</span>
             </span>
-            <span className="text-xs sm:text-sm text-gray-400">Instagram</span>
           </motion.a>
         </motion.div>
       </motion.div>
