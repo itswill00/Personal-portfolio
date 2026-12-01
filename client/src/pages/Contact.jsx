@@ -4,13 +4,10 @@ import { AnimatePresence, m } from "framer-motion";
 import {
   Clock,
   Edit2,
-  Github,
-  Instagram,
   Mail,
   MapPin,
   MessageSquare,
   Send,
-  Send as SendIcon,
   Timer,
   X,
 } from "lucide-react";
@@ -170,28 +167,10 @@ const Contact = () => {
     },
   ];
 
-  const socialLinks = [
-    {
-      icon: <Github className="w-5 h-5" />,
-      label: "GitHub",
-      link: CONTACT_INFO.github,
-    },
-    {
-      icon: <SendIcon className="w-5 h-5" />,
-      label: "Telegram",
-      link: CONTACT_INFO.telegram,
-    },
-    {
-      icon: <Instagram className="w-5 h-5" />,
-      label: "Instagram",
-      link: CONTACT_INFO.instagram,
-    },
-  ];
-
   const progressPct = (countdown / PENDING_DURATION) * 100;
 
   return (
-    <div className="min-h-screen pt-16 sm:pt-20 px-4 max-w-6xl mx-auto pb-16 sm:pb-20">
+    <div className="min-h-screen pt-16 sm:pt-20 px-4 max-w-6xl mx-auto pb-8">
       <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -268,38 +247,6 @@ const Contact = () => {
             <m.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="liquid-glass p-5 sm:p-6 rounded-2xl"
-            >
-              <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
-                Connect with Me
-              </h3>
-              <div className="flex flex-wrap gap-3 sm:gap-4">
-                {socialLinks.map((social, index) => (
-                  <m.a
-                    key={social.label}
-                    href={social.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                    className="flex items-center gap-2 px-3 sm:px-4 py-2 bg-white/5 rounded-lg hover:bg-white/10 transition-colors group flex-1 sm:flex-none justify-center sm:justify-start"
-                  >
-                    <span className="text-gray-400 group-hover:text-white transition-colors">
-                      {social.icon}
-                    </span>
-                    <span className="text-gray-400 group-hover:text-white transition-colors text-sm">
-                      {social.label}
-                    </span>
-                  </m.a>
-                ))}
-              </div>
-            </m.div>
-
-            <m.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
               className="liquid-glass p-5 sm:p-6 rounded-2xl"
             >
@@ -319,7 +266,7 @@ const Contact = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="liquid-glass p-6 sm:p-8 rounded-2xl"
+            className="liquid-glass p-6 sm:p-8 rounded-2xl lg:self-start"
           >
             <h3 className="text-lg sm:text-xl font-semibold mb-6">
               Send a Message
