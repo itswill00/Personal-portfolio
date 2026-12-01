@@ -232,9 +232,21 @@ void main() {
         uniforms.rayDir.value = dir;
       };
 
+      // The rays drift slowly; 30fps is visually identical and halves the
+      // amount of work that glass surfaces have to re-sample every frame.
+      const FRAME_MS = 1000 / 30;
+      let lastFrame = -FRAME_MS;
+
       const loop = (t) => {
         if (!rendererRef.current || !uniformsRef.current || !meshRef.current)
           return;
+
+        animationIdRef.current = requestAnimationFrame(loop);
+
+        if (document.hidden || t - lastFrame < FRAME_MS) return;
+        if (document.documentElement.classList.contains("is-scrolling")) return;
+        lastFrame = t;
+
         uniforms.iTime.value = t * 0.001;
 
         if (followMouse && mouseInfluence > 0.0) {
@@ -253,7 +265,6 @@ void main() {
 
         try {
           renderer.render({ scene: mesh });
-          animationIdRef.current = requestAnimationFrame(loop);
         } catch (error) {
           console.warn("WebGL rendering error:", error);
         }

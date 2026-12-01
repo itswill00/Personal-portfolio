@@ -144,6 +144,10 @@ body {
   .hero-aurora .blob-3 { width: 56vw; height: 56vw; }
 }
 
+.is-scrolling .hero-aurora .blob {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-aurora .blob {
     animation: none;
@@ -181,12 +185,17 @@ body {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
+}
+
+/* Only on-screen glass pays for the backdrop pass. */
+.liquid-glass.glass-on::before {
   -webkit-backdrop-filter: blur(3px) saturate(180%) brightness(1.06);
   backdrop-filter: blur(3px) saturate(180%) brightness(1.06);
 }
 
-/* Real refraction. Chromium only, enabled from LiquidGlassFilter. */
-html.is-refracting .liquid-glass::before {
+/* Real refraction, Chromium only, and only where the backdrop is rich
+   enough to see it bending (the hero cards sit on the aurora). */
+html.is-refracting .liquid-glass[data-lens].glass-on::before {
   -webkit-backdrop-filter: blur(1.5px) saturate(185%) brightness(1.06);
   backdrop-filter:
     blur(1.5px) saturate(185%) brightness(1.06) url(#lg-refract);
@@ -200,10 +209,9 @@ html.is-refracting .liquid-glass::before {
   border-radius: inherit;
   pointer-events: none;
   background:
-    radial-gradient(120% 90% at 18% -10%, rgba(255, 255, 255, 0.22), transparent 46%),
-    radial-gradient(80% 60% at 85% 110%, rgba(124, 108, 255, 0.16), transparent 60%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.10), transparent 34%);
-  mix-blend-mode: screen;
+    radial-gradient(120% 90% at 18% -10%, rgba(255, 255, 255, 0.18), transparent 46%),
+    radial-gradient(80% 60% at 85% 110%, rgba(124, 108, 255, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 34%);
   opacity: 0.9;
 }
 
@@ -236,7 +244,7 @@ html.is-refracting .liquid-glass::before {
 }
 
 @media (max-width: 640px) {
-  .liquid-glass::before {
+  .liquid-glass.glass-on::before {
     -webkit-backdrop-filter: blur(6px) saturate(160%);
     backdrop-filter: blur(6px) saturate(160%);
   }

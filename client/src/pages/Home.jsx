@@ -138,6 +138,7 @@ const Home = () => {
             href={CONTACT_INFO.github}
             target="_blank"
             rel="noopener noreferrer"
+            data-lens
             className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
             whileHover={{ y: -2 }}
             aria-label="Visit GitHub profile"
@@ -157,6 +158,7 @@ const Home = () => {
             href={CONTACT_INFO.telegram}
             target="_blank"
             rel="noopener noreferrer"
+            data-lens
             className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
             whileHover={{ y: -2 }}
             aria-label="Message on Telegram"
@@ -176,6 +178,7 @@ const Home = () => {
             href={CONTACT_INFO.instagram}
             target="_blank"
             rel="noopener noreferrer"
+            data-lens
             className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
             whileHover={{ y: -2 }}
             aria-label="Instagram profile"
