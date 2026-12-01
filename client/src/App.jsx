@@ -7,7 +7,6 @@ import {
   Navbar,
 } from "@/components/index";
 import { useSEO } from "@/hooks/useSEO";
-import { useVisitorTracking } from "@/hooks/useVisitorTracking";
 import { initSmoothScroll, scrollToTop } from "@/utils/smoothScroll";
 import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
 import { Suspense, lazy, useEffect } from "react";
@@ -18,7 +17,7 @@ import {
   useLocation,
 } from "react-router-dom";
 
-const Home = lazy(() => import("./pages/Home"));
+import Home from "./pages/Home";
 const About = lazy(() => import("./pages/About"));
 const Skills = lazy(() => import("./pages/Skills"));
 const Projects = lazy(() => import("./pages/Projects"));
@@ -27,7 +26,6 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 
 function AppLayout() {
   useSEO();
-  useVisitorTracking();
   const location = useLocation();
 
   useEffect(() => initSmoothScroll(), []);
@@ -38,7 +36,7 @@ function AppLayout() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-dvh flex flex-col">
       <ErrorBoundary fallback={null}>
         <LiquidGlassFilter />
         {!window.location.search.includes("nogl") && (
@@ -55,8 +53,11 @@ function AppLayout() {
         />
         )}
       </ErrorBoundary>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <Navbar />
-      <main className="flex-grow">
+      <main id="main" className="flex-grow">
         <ErrorBoundary>
           <Suspense fallback={<Loading />}>
             <AnimatePresence mode="wait" initial={false}>

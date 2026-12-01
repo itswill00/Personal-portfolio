@@ -53,11 +53,14 @@ const Navbar = () => {
       <div className="relative">
         <div className="absolute inset-0 bg-black/50 backdrop-blur-xl" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center">
             {/* Left · Logo */}
             <div className="flex-shrink-0">
-              <Link to="/" className="flex items-center space-x-3">
+              <Link
+                to="/"
+                className="inline-flex min-h-[44px] items-center space-x-3"
+              >
                 <Code2 className="w-8 h-8 text-white" aria-hidden="true" />
                 <span className="text-xl font-bold text-white">Wildhan</span>
               </Link>
@@ -125,7 +128,7 @@ const Navbar = () => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`flex items-center gap-2 px-3 py-2 text-gray-400 hover:text-white transition-colors ${
+                  className={`flex min-h-[44px] items-center gap-2 px-3 py-3 text-gray-400 hover:text-white transition-colors ${
                     location.pathname === link.path
                       ? "bg-white/10 backdrop-blur-sm text-white"
                       : ""

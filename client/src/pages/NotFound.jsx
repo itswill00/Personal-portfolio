@@ -5,7 +5,7 @@ import { ScrollAnimation } from "@/components/ScrollAnimation";
 
 const NotFound = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
+    <div className="min-h-dvh flex items-center justify-center px-4">
       <div className="text-center max-w-2xl mx-auto relative z-10">
         <ScrollAnimation>
           <m.div
@@ -55,7 +55,7 @@ const NotFound = () => {
           >
             <Link
               to="/"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full font-medium hover:bg-gray-100 transition-colors group"
+              className="btn btn-primary px-6 py-3 group"
             >
               <Home className="w-5 h-5 group-hover:scale-110 transition-transform" />
               <span>Back to Home</span>
