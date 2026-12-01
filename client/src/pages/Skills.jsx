@@ -135,7 +135,7 @@ const Skills = () => {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {skills.map((skillGroup) => (
           <ScrollAnimation key={skillGroup.category}>
-            <div className="bg-gray-800/50 p-6 rounded-lg backdrop-blur-sm hover:bg-gray-800/70 transition-all border border-white/5">
+            <div className="liquid-glass p-6 rounded-2xl">
               <div className="flex items-center space-x-3 mb-6">
                 <div className="p-2 bg-white/10 rounded-lg">
                   {skillGroup.icon}

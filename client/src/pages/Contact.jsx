@@ -48,7 +48,7 @@ const Contact = () => {
     if (!API_URL) {
       // No backend attached: fall back to a pre-filled email so the form
       // still works on a purely static deployment.
-      const subject = encodeURIComponent(data.subject || "Hello Hans");
+      const subject = encodeURIComponent(data.subject || "Hello Wildhan");
       const body = encodeURIComponent(
         `${data.message}\n\n${data.name} (${data.email})`
       );
@@ -216,7 +216,7 @@ const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="bg-gray-800/50 p-5 sm:p-6 rounded-xl backdrop-blur-sm"
+              className="liquid-glass p-5 sm:p-6 rounded-2xl"
             >
               <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
                 Contact Information
@@ -269,7 +269,7 @@ const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="bg-gray-800/50 p-5 sm:p-6 rounded-xl backdrop-blur-sm"
+              className="liquid-glass p-5 sm:p-6 rounded-2xl"
             >
               <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
                 Connect with Me
@@ -301,7 +301,7 @@ const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="bg-gray-800/50 p-5 sm:p-6 rounded-xl backdrop-blur-sm"
+              className="liquid-glass p-5 sm:p-6 rounded-2xl"
             >
               <h3 className="text-lg sm:text-xl font-semibold mb-4">
                 Office Hours
@@ -319,7 +319,7 @@ const Contact = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="bg-gray-800/50 p-6 sm:p-8 rounded-xl backdrop-blur-sm"
+            className="liquid-glass p-6 sm:p-8 rounded-2xl"
           >
             <h3 className="text-lg sm:text-xl font-semibold mb-6">
               Send a Message

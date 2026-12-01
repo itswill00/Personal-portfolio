@@ -2,6 +2,7 @@ import {
   Background3D,
   ErrorBoundary,
   Footer,
+  LiquidGlassFilter,
   Loading,
   Navbar,
 } from "@/components/index";
@@ -24,7 +25,18 @@ function AppLayout() {
   return (
     <div className="min-h-screen flex flex-col">
       <ErrorBoundary fallback={null}>
-        <Background3D />
+        <LiquidGlassFilter />
+        <Background3D
+          raysColor="#7c6cff"
+          raysSpeed={0.7}
+          lightSpread={1.6}
+          rayLength={2.6}
+          fadeDistance={1.3}
+          saturation={1.25}
+          mouseInfluence={0.18}
+          noiseAmount={0.06}
+          distortion={0.02}
+        />
       </ErrorBoundary>
       <Navbar />
       <main className="flex-grow">

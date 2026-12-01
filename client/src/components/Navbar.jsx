@@ -49,7 +49,7 @@ const Navbar = () => {
             <div className="flex-shrink-0">
               <Link to="/" className="flex items-center space-x-3">
                 <Code2 className="w-8 h-8 text-white" aria-hidden="true" />
-                <span className="text-xl font-bold text-white">Hans</span>
+                <span className="text-xl font-bold text-white">Wildhan</span>
               </Link>
             </div>
 

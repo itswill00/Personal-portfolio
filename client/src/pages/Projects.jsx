@@ -77,7 +77,7 @@ const Projects = () => {
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {projects.map((project) => (
           <ScrollAnimation key={project.id}>
-            <div className="bg-gray-800/50 rounded-lg overflow-hidden backdrop-blur-sm h-full flex flex-col">
+            <div className="liquid-glass rounded-2xl overflow-hidden h-full flex flex-col">
               <img
                 src={project.image}
                 alt={project.title}

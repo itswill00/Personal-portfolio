@@ -47,7 +47,12 @@ const Home = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 mt-7 sm:mt-0 md:mt-3 lg:mt-5">
+    <div className="relative overflow-hidden min-h-screen flex items-center justify-center px-4 mt-7 sm:mt-0 md:mt-3 lg:mt-5">
+      <div className="hero-aurora" aria-hidden="true">
+        <span className="blob blob-1" />
+        <span className="blob blob-2" />
+        <span className="blob blob-3" />
+      </div>
       <div className="text-center relative z-10 max-w-4xl mx-auto">
         <motion.h1
           className="text-4xl sm:text-6xl md:text-8xl font-bold mb-4 sm:mb-6 relative tracking-tighter"
@@ -55,7 +60,7 @@ const Home = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          Hans
+          Wildhan Anatayya
         </motion.h1>
 
         <motion.h2
@@ -133,7 +138,7 @@ const Home = () => {
             href={CONTACT_INFO.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center group w-full"
+            className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
             whileHover={{ y: -2 }}
             aria-label="Visit GitHub profile"
           >
@@ -152,7 +157,7 @@ const Home = () => {
             href={CONTACT_INFO.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center group w-full"
+            className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
             whileHover={{ y: -2 }}
             aria-label="Message on Telegram"
           >
@@ -171,7 +176,7 @@ const Home = () => {
             href={CONTACT_INFO.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col items-center group w-full"
+            className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
             whileHover={{ y: -2 }}
             aria-label="Instagram profile"
           >

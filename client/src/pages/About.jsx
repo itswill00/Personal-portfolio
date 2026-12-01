@@ -32,7 +32,7 @@ const interests = [
 ];
 
 const quickFacts = [
-  "Based in Surabaya, Indonesia",
+  "24 years old, based in Ngawi, East Java",
   "Front-end development & UI/UX design",
   "Working in WIB (UTC+7)",
 ];
@@ -51,7 +51,7 @@ const About = () => {
           <div className="aspect-square overflow-hidden rounded-2xl">
             <img
               src={profileImg}
-              alt="Hans"
+              alt="Muhammad Wildhan Anatayya"
               width={600}
               height={600}
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
@@ -74,7 +74,7 @@ const About = () => {
         <ScrollAnimation className="space-y-6">
           <div className="space-y-4">
             <p className="text-gray-300 leading-relaxed">
-              Hi, I&apos;m Hans, a front-end developer and interface designer.
+              Hi, I&apos;m Wildhan, a front-end developer and interface designer.
               I care about the details that make a product feel inevitable:
               the type scale, the spacing, the timing of a transition, and the
               code underneath it all.
@@ -129,7 +129,7 @@ const About = () => {
             {achievements.map((achievement) => (
               <div
                 key={achievement.title}
-                className="bg-white/5 p-6 rounded-xl backdrop-blur-sm"
+                className="liquid-glass p-6 rounded-2xl"
               >
                 <div className="text-white mb-4">{achievement.icon}</div>
                 <h4 className="text-xl font-semibold mb-2">
@@ -151,7 +151,7 @@ const About = () => {
             {interests.map((interest) => (
               <div
                 key={interest}
-                className="bg-white/5 p-4 rounded-xl backdrop-blur-sm flex items-center gap-3"
+                className="liquid-glass p-4 rounded-xl flex items-center gap-3"
               >
                 <Globe className="w-5 h-5 text-gray-400" />
                 <span className="text-gray-300">{interest}</span>

@@ -1,6 +1,6 @@
 export const CONTACT_INFO = {
   email: "mail@wldnanatayya.com",
-  location: "Surabaya, Indonesia",
+  location: "Ngawi, East Java, Indonesia",
   timezone: "WIB (UTC+7)",
   github: "https://github.com/itswill00",
   instagram: "https://instagram.com/wldanatayya",

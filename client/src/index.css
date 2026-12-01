@@ -72,3 +72,172 @@ html,
 body {
   overflow-x: hidden;
 }
+
+
+/* Hero aurora: animated gradient glow behind the landing content */
+.hero-aurora {
+  position: absolute;
+  inset: -25% -10%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-aurora .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.hero-aurora .blob-1 {
+  width: 46vw;
+  height: 46vw;
+  left: 6%;
+  top: 6%;
+  background: radial-gradient(circle, rgba(79, 70, 229, 0.95), transparent 68%);
+  animation: aurora-drift-1 16s ease-in-out infinite;
+}
+
+.hero-aurora .blob-2 {
+  width: 38vw;
+  height: 38vw;
+  right: 6%;
+  top: -4%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.9), transparent 68%);
+  animation: aurora-drift-2 21s ease-in-out infinite;
+}
+
+.hero-aurora .blob-3 {
+  width: 36vw;
+  height: 36vw;
+  left: 34%;
+  bottom: -14%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.9), transparent 68%);
+  animation: aurora-drift-3 18s ease-in-out infinite;
+}
+
+@keyframes aurora-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, 8%, 0) scale(1.15); }
+}
+
+@keyframes aurora-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-7%, 6%, 0) scale(0.92); }
+}
+
+@keyframes aurora-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, -8%, 0) scale(1.18); }
+}
+
+@media (max-width: 640px) {
+  .hero-aurora .blob {
+    filter: blur(60px);
+    opacity: 0.45;
+  }
+  .hero-aurora .blob-1 { width: 70vw; height: 70vw; }
+  .hero-aurora .blob-2 { width: 60vw; height: 60vw; }
+  .hero-aurora .blob-3 { width: 56vw; height: 56vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora .blob {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   Liquid glass
+   Layer 1: tinted frosted body, layer 2: SVG refraction (Chromium),
+   layer 3: specular rim + sheen, layer 4: grain.
+   ============================================================ */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(150deg,
+      rgba(255, 255, 255, 0.13) 0%,
+      rgba(255, 255, 255, 0.035) 42%,
+      rgba(255, 255, 255, 0.07) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px -26px rgba(0, 0, 0, 0.9);
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  -webkit-backdrop-filter: blur(3px) saturate(180%) brightness(1.06);
+  backdrop-filter: blur(3px) saturate(180%) brightness(1.06);
+}
+
+/* Real refraction. Chromium only, enabled from LiquidGlassFilter. */
+html.is-refracting .liquid-glass::before {
+  -webkit-backdrop-filter: blur(1.5px) saturate(185%) brightness(1.06);
+  backdrop-filter:
+    blur(1.5px) saturate(185%) brightness(1.06) url(#lg-refract);
+}
+
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 18% -10%, rgba(255, 255, 255, 0.22), transparent 46%),
+    radial-gradient(80% 60% at 85% 110%, rgba(124, 108, 255, 0.16), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), transparent 34%);
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+
+.liquid-glass:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 30px 70px -26px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(124, 108, 255, 0.18);
+}
+
+/* Frosted fallback when backdrop-filter is unavailable */
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .liquid-glass {
+    background-color: rgba(18, 18, 24, 0.94);
+  }
+}
+
+/* Respect systems that ask for less transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass {
+    background-color: rgba(18, 18, 24, 0.96);
+  }
+
+  .liquid-glass::before {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .liquid-glass::before {
+    -webkit-backdrop-filter: blur(6px) saturate(160%);
+    backdrop-filter: blur(6px) saturate(160%);
+  }
+}
