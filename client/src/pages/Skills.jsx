@@ -1,160 +1,147 @@
 import {
-  Bug,
+  Boxes,
   Code2,
-  Compass,
-  Github,
-  Layout,
-  Server,
+  Cpu,
   Database,
-  Cloud,
+  Network,
+  Server,
+  Settings2,
+  Shield,
+  Smartphone,
   Terminal,
   Wrench,
-  Users,
-  Brain,
-  MessageSquare,
-  GitBranch,
 } from "lucide-react";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import {
-  JavaScriptLogo,
-  ReactLogo,
-  TypeScriptLogo,
-  NodeLogo,
-  MongoDBLogo,
-  VSCodeLogo,
-  GitLogo,
-  TailwindLogo,
-  NextjsLogo,
-  PythonLogo,
-  ReduxLogo,
-  ExpressLogo,
-  BcryptLogo,
-  JWTLogo,
-  AWSLogo,
-  RenderLogo,
-  PostmanLogo,
+  AndroidLogo,
   BashLogo,
-  WindowsLogo,
-  UbuntuLogo,
+  ComposeLogo,
+  DebianLogo,
+  DockerLogo,
+  FastAPILogo,
+  GitLogo,
+  GitHubLogo,
+  GradleLogo,
+  JavaLogo,
+  KotlinLogo,
   LinuxLogo,
-} from "@/components/TechLogos";
-import VercelLogo from "@/components/VercelLogo";
+  MongoDBLogo,
+  NginxLogo,
+  NodeLogo,
+  PythonLogo,
+  TypeScriptLogo,
+  UbuntuLogo,
+  WireGuardLogo,
+  AWSLogo,
+} from "@/components/BrandIcons";
 
 const skills = [
   {
-    category: "Programming Languages",
+    category: "Languages",
     icon: <Code2 className="w-6 h-6" />,
     items: [
-      { name: "JavaScript", icon: <JavaScriptLogo /> },
-      { name: "TypeScript", icon: <TypeScriptLogo /> },
-      { name: "Python", icon: <PythonLogo /> },
-      { name: "Bash", icon: <BashLogo /> },
+      { name: "Kotlin", icon: <KotlinLogo />, color: "#7F52FF" },
+      { name: "Java", icon: <JavaLogo />, color: "#ED8B00" },
+      { name: "Python", icon: <PythonLogo />, color: "#4B8BBE" },
+      { name: "TypeScript", icon: <TypeScriptLogo />, color: "#3178C6" },
+
     ],
   },
   {
-    category: "Front-End Development",
-    icon: <Layout className="w-6 h-6" />,
+    category: "Android",
+    icon: <Smartphone className="w-6 h-6" />,
     items: [
-      { name: "React.js", icon: <ReactLogo /> },
-      { name: "Next.js", icon: <NextjsLogo /> },
-      { name: "Tailwind", icon: <TailwindLogo /> },
-      { name: "Redux", icon: <ReduxLogo /> },
+      { name: "Android SDK", icon: <AndroidLogo />, color: "#3DDC84" },
+      { name: "Jetpack Compose", icon: <ComposeLogo />, color: "#4285F4" },
+      { name: "AOSP & Halium", icon: <Boxes className="w-5 h-5" /> },
+      { name: "KernelSU & Magisk", icon: <Shield className="w-5 h-5" /> },
     ],
   },
   {
-    category: "Back-End Development",
+    category: "Systems & Linux",
+    icon: <Cpu className="w-6 h-6" />,
+    items: [
+      { name: "Linux kernel", icon: <LinuxLogo />, color: "#FCC624" },
+      { name: "Ubuntu Touch", icon: <UbuntuLogo />, color: "#E95420" },
+      { name: "Debian", icon: <DebianLogo />, color: "#D70A53" },
+      { name: "systemd", icon: <Settings2 className="w-5 h-5" /> },
+    ],
+  },
+  {
+    category: "Back-End & Networking",
     icon: <Server className="w-6 h-6" />,
     items: [
-      { name: "Node.js", icon: <NodeLogo /> },
-      { name: "Express", icon: <ExpressLogo /> },
-      { name: "JWT", icon: <JWTLogo /> },
-      { name: "Bcrypt", icon: <BcryptLogo /> },
+      { name: "FastAPI", icon: <FastAPILogo />, color: "#05998B" },
+      { name: "Node.js", icon: <NodeLogo />, color: "#5FA04E" },
+      { name: "WireGuard", icon: <WireGuardLogo />, color: "#F04B4B" },
+      { name: "REST APIs", icon: <Network className="w-5 h-5" /> },
     ],
   },
   {
-    category: "Databases & Cloud",
+    category: "Infrastructure",
     icon: <Database className="w-6 h-6" />,
     items: [
-      { name: "MongoDB", icon: <MongoDBLogo /> },
-      { name: "Cloudinary", icon: <Cloud className="w-5 h-5" /> },
-      { name: "AWS", icon: <AWSLogo /> },
+      { name: "Docker", icon: <DockerLogo />, color: "#2496ED" },
+      { name: "Nginx", icon: <NginxLogo />, color: "#009639" },
+      { name: "MongoDB", icon: <MongoDBLogo />, color: "#47A248" },
+      { name: "AWS", icon: <AWSLogo />, color: "#FF9900" },
     ],
   },
   {
-    category: "Version Control & DevOps",
-    icon: <GitBranch className="w-6 h-6" />,
-    items: [
-      { name: "Git", icon: <GitLogo /> },
-      { name: "GitHub", icon: <Github className="w-5 h-5" /> },
-      { name: "Vercel", icon: <VercelLogo /> },
-      { name: "Render", icon: <RenderLogo /> },
-    ],
-  },
-  {
-    category: "Tools & Platforms",
+    category: "Tooling",
     icon: <Wrench className="w-6 h-6" />,
     items: [
-      { name: "VS Code", icon: <VSCodeLogo /> },
-      { name: "Compass", icon: <Compass className="w-5 h-5" /> },
-      { name: "Postman", icon: <PostmanLogo /> },
-    ],
-  },
-  {
-    category: "Operating Systems",
-    icon: <Terminal className="w-6 h-6" />,
-    items: [
-      { name: "Windows", icon: <WindowsLogo /> },
-      { name: "Ubuntu", icon: <UbuntuLogo /> },
-      { name: "Linux", icon: <LinuxLogo /> },
-    ],
-  },
-  {
-    category: "Soft Skills",
-    icon: <Brain className="w-6 h-6" />,
-    items: [
-      { name: "Teamwork", icon: <Users className="w-5 h-5" /> },
-      { name: "Communication", icon: <MessageSquare className="w-5 h-5" /> },
-      { name: "Debugging", icon: <Bug className="w-5 h-5" /> },
+      { name: "Git", icon: <GitLogo />, color: "#F05032" },
+      { name: "GitHub", icon: <GitHubLogo />, color: "#FFFFFF" },
+      { name: "Gradle", icon: <GradleLogo />, color: "#48C9B0" },
+      { name: "Shell", icon: <BashLogo />, color: "#4EAA25" },
     ],
   },
 ];
 
 const Skills = () => {
   return (
-    <div className="min-h-screen pt-20 px-4 max-w-6xl mx-auto pb-8">
+    <div className="min-h-dvh pt-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pb-8">
       <ScrollAnimation>
-        <h2 className="text-4xl font-bold mb-4 gradient-text">
+        <h1 className="text-4xl font-bold mb-4 gradient-text">
           Technical Skills
-        </h2>
+        </h1>
       </ScrollAnimation>
 
       <ScrollAnimation>
         <p className="text-gray-400 mb-12 max-w-2xl">
-          A comprehensive overview of my technical expertise and tools I work
-          with
+          The languages, platforms and tools I actually ship with, from app code
+          down to the build and the boot image.
         </p>
       </ScrollAnimation>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {skills.map((skillGroup) => (
           <ScrollAnimation key={skillGroup.category}>
-            <div className="liquid-glass p-6 rounded-2xl">
+            <div className="liquid-glass p-6 rounded-2xl h-full">
               <div className="flex items-center space-x-3 mb-6">
                 <div className="p-2 bg-white/10 rounded-lg">
                   {skillGroup.icon}
                 </div>
-                <h3 className="text-lg font-semibold">{skillGroup.category}</h3>
+                <h2 className="text-lg font-semibold">{skillGroup.category}</h2>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-3">
                 {skillGroup.items.map((skill) => (
                   <div
                     key={skill.name}
-                    className="bg-gray-700/50 px-4 py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-white/10 transition-all group"
+                    className="bg-white/[0.04] border border-white/5 px-3 py-2.5 min-h-[44px] rounded-lg flex items-center gap-2 transition-colors hover:bg-white/[0.08] group"
+                    style={skill.color ? { color: skill.color } : undefined}
                   >
-                    <div className="text-gray-400 group-hover:text-white transition-colors">
+                    <div
+                      className={
+                        skill.color
+                          ? "shrink-0 group-hover:brightness-125 transition-[filter]"
+                          : "shrink-0 text-gray-400 group-hover:text-white transition-colors"
+                      }
+                    >
                       {skill.icon}
                     </div>
-                    <span className="text-gray-400 group-hover:text-white transition-colors text-sm">
+                    <span className="text-gray-300 group-hover:text-white transition-colors text-[13px] leading-tight">
                       {skill.name}
                     </span>
                   </div>

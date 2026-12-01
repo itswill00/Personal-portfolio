@@ -6,4 +6,3 @@ export { default as LiquidGlassFilter } from "./LiquidGlassFilter";
 export { default as Navbar } from "./Navbar";
 export { ScrollAnimation } from "./ScrollAnimation";
 export { default as SearchDialog } from "./SearchDialog";
-export * from "./TechLogos";
