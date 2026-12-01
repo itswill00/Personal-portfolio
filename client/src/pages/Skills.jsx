@@ -1,5 +1,8 @@
 import {
+  Bug,
   Code2,
+  Compass,
+  Github,
   Layout,
   Server,
   Database,
@@ -73,7 +76,7 @@ const skills = [
     icon: <Database className="w-6 h-6" />,
     items: [
       { name: "MongoDB", icon: <MongoDBLogo /> },
-      { name: "Cloudinary", icon: <Cloud className="w-4 h-4" /> },
+      { name: "Cloudinary", icon: <Cloud className="w-5 h-5" /> },
       { name: "AWS", icon: <AWSLogo /> },
     ],
   },
@@ -82,7 +85,7 @@ const skills = [
     icon: <GitBranch className="w-6 h-6" />,
     items: [
       { name: "Git", icon: <GitLogo /> },
-      { name: "GitHub", icon: <GitLogo /> },
+      { name: "GitHub", icon: <Github className="w-5 h-5" /> },
       { name: "Vercel", icon: <VercelLogo /> },
       { name: "Render", icon: <RenderLogo /> },
     ],
@@ -92,7 +95,7 @@ const skills = [
     icon: <Wrench className="w-6 h-6" />,
     items: [
       { name: "VS Code", icon: <VSCodeLogo /> },
-      { name: "Compass", icon: <MongoDBLogo /> },
+      { name: "Compass", icon: <Compass className="w-5 h-5" /> },
       { name: "Postman", icon: <PostmanLogo /> },
     ],
   },
@@ -109,16 +112,16 @@ const skills = [
     category: "Soft Skills",
     icon: <Brain className="w-6 h-6" />,
     items: [
-      { name: "Teamwork", icon: <Users className="w-4 h-4" /> },
-      { name: "Communication", icon: <MessageSquare className="w-4 h-4" /> },
-      { name: "Debugging", icon: <Wrench className="w-4 h-4" /> },
+      { name: "Teamwork", icon: <Users className="w-5 h-5" /> },
+      { name: "Communication", icon: <MessageSquare className="w-5 h-5" /> },
+      { name: "Debugging", icon: <Bug className="w-5 h-5" /> },
     ],
   },
 ];
 
 const Skills = () => {
   return (
-    <div className="min-h-screen pt-20 px-4 max-w-6xl mx-auto pb-20">
+    <div className="min-h-screen pt-20 px-4 max-w-6xl mx-auto pb-8">
       <ScrollAnimation>
         <h2 className="text-4xl font-bold mb-4 gradient-text">
           Technical Skills

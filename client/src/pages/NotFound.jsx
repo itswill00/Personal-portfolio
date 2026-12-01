@@ -21,12 +21,6 @@ const NotFound = () => {
             >
               404
             </m.div>
-            <m.div
-              className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.2 }}
-            />
           </m.div>
         </ScrollAnimation>
 

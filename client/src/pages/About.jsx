@@ -1,7 +1,7 @@
 import profileImg from "@/assets/profile/profile.jpg";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import { m } from "framer-motion";
-import { Briefcase, Code2, Globe } from "lucide-react";
+import { Briefcase, Code2, Gauge } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const achievements = [
@@ -16,15 +16,15 @@ const achievements = [
     description: "From first wireframe to production build",
   },
   {
-    icon: <Globe className="w-6 h-6" />,
-    title: "Open Source",
-    description: "Building in public on GitHub",
+    icon: <Gauge className="w-6 h-6" />,
+    title: "Performance",
+    description: "Fast interfaces, measured not guessed",
   },
 ];
 
 const interests = [
-  "Web Development",
-  "UI/UX Design",
+  "Design Systems",
+  "Accessibility",
   "Cloud Computing",
   "DevOps",
   "Open Source",
@@ -39,7 +39,7 @@ const quickFacts = [
 
 const About = () => {
   return (
-    <div className="min-h-screen pt-20 px-4 max-w-4xl mx-auto pb-20">
+    <div className="min-h-screen pt-20 px-4 max-w-4xl mx-auto pb-8">
       <ScrollAnimation>
         <m.h2 className="text-4xl font-bold mb-8 gradient-text">
           About Me
@@ -151,10 +151,9 @@ const About = () => {
             {interests.map((interest) => (
               <div
                 key={interest}
-                className="liquid-glass p-4 rounded-xl flex items-center gap-3"
+                className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-gray-300"
               >
-                <Globe className="w-5 h-5 text-gray-400" />
-                <span className="text-gray-300">{interest}</span>
+                {interest}
               </div>
             ))}
           </div>
