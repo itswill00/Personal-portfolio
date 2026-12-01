@@ -2,19 +2,33 @@ import { VercelLogo } from "@/components/TechLogos";
 import { CONTACT_INFO } from "@/config/contact";
 import { fetcher, formatRepoCount, isTouchDevice } from "@/utils/helpers";
 import { motion } from "framer-motion";
-import {
-  Check,
-  Copy,
-  Github,
-  Send,
-  Instagram,
-  User,
-} from "lucide-react";
+import { Check, Copy, Github, Instagram, Send, User } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import useSWR from "swr";
 
 const GITHUB_API = `https://api.github.com/users/${import.meta.env.VITE_GITHUB_USERNAME || "itswill00"}`;
+
+const EASE = [0.22, 1, 0.36, 1];
+
+const container = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 26, filter: "blur(10px)" },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.9, ease: EASE },
+  },
+};
+
+const NAME = ["Wildhan", "Anatayya"];
 
 const Home = () => {
   const [copied, setCopied] = useState(false);
@@ -53,41 +67,53 @@ const Home = () => {
         <span className="blob blob-2" />
         <span className="blob blob-3" />
       </div>
-      <div className="text-center relative z-10 max-w-4xl mx-auto">
+
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="text-center relative z-10 max-w-4xl mx-auto"
+      >
         <motion.h1
+          variants={item}
           className="text-4xl sm:text-6xl md:text-8xl font-bold mb-4 sm:mb-6 relative tracking-tighter"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
         >
-          Wildhan Anatayya
+          {NAME.map((word, index) => (
+            <span
+              key={word}
+              className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]"
+            >
+              <motion.span
+                className="inline-block"
+                initial={{ y: "115%" }}
+                animate={{ y: "0%" }}
+                transition={{ duration: 1, delay: 0.15 + index * 0.09, ease: EASE }}
+              >
+                {word}
+                {index < NAME.length - 1 ? "\u00A0" : ""}
+              </motion.span>
+            </span>
+          ))}
         </motion.h1>
 
         <motion.h2
+          variants={item}
           className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 relative tracking-tighter"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
         >
-          I design & code for web
+          I design &amp; code for web
         </motion.h2>
 
         <motion.p
+          variants={item}
           className="text-lg sm:text-xl md:text-2xl text-gray-400 mb-4 sm:mb-5 max-w-2xl mx-auto px-2 sm:px-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
         >
-          Front-end developer and interface designer crafting clear,
-          confident products where design, motion and code pull in the same
-          direction.
+          Front-end developer and interface designer crafting clear, confident
+          products where design, motion and code pull in the same direction.
         </motion.p>
 
         <motion.div
+          variants={item}
           className="flex flex-col items-center gap-4 sm:gap-6"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
         >
           <div className="flex justify-center space-x-3 sm:space-x-4">
             <Link
@@ -129,18 +155,19 @@ const Home = () => {
         </motion.div>
 
         <motion.div
+          variants={container}
           className="grid grid-cols-3 justify-items-center gap-6 mt-8 sm:mt-12 max-w-xs sm:max-w-none mx-auto"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
         >
           <motion.a
+            variants={item}
             href={CONTACT_INFO.github}
             target="_blank"
             rel="noopener noreferrer"
             data-lens
             className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
-            whileHover={{ y: -2 }}
+            whileHover={{ y: -3, scale: 1.01 }}
+            whileTap={{ scale: 0.985 }}
+            transition={{ type: "spring", stiffness: 320, damping: 24 }}
             aria-label="Visit GitHub profile"
           >
             <div className="p-3 rounded-xl transition-colors mb-2 w-full max-w-[200px]">
@@ -155,12 +182,15 @@ const Home = () => {
           </motion.a>
 
           <motion.a
+            variants={item}
             href={CONTACT_INFO.telegram}
             target="_blank"
             rel="noopener noreferrer"
             data-lens
             className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
-            whileHover={{ y: -2 }}
+            whileHover={{ y: -3, scale: 1.01 }}
+            whileTap={{ scale: 0.985 }}
+            transition={{ type: "spring", stiffness: 320, damping: 24 }}
             aria-label="Message on Telegram"
           >
             <div className="p-3 rounded-xl transition-colors mb-2 w-full max-w-[200px]">
@@ -169,30 +199,31 @@ const Home = () => {
             <span className="text-base sm:text-lg font-semibold">
               {CONTACT_INFO.telegramHandle}
             </span>
-            <span className="text-xs sm:text-sm text-gray-400">
-              Telegram
-            </span>
+            <span className="text-xs sm:text-sm text-gray-400">Telegram</span>
           </motion.a>
 
           <motion.a
+            variants={item}
             href={CONTACT_INFO.instagram}
             target="_blank"
             rel="noopener noreferrer"
             data-lens
             className="liquid-glass flex flex-col items-center group w-full rounded-2xl px-3 py-5"
-            whileHover={{ y: -2 }}
+            whileHover={{ y: -3, scale: 1.01 }}
+            whileTap={{ scale: 0.985 }}
+            transition={{ type: "spring", stiffness: 320, damping: 24 }}
             aria-label="Instagram profile"
           >
             <div className="p-3 rounded-xl transition-colors mb-2 w-full max-w-[200px]">
               <Instagram className="w-5 h-5 sm:w-6 sm:h-6 text-gray-400 group-hover:text-white transition-colors mx-auto" />
             </div>
-            <span className="text-base sm:text-lg font-semibold">24x7</span>
-            <span className="text-xs sm:text-sm text-gray-400">
-              WhatsApp Me
+            <span className="text-base sm:text-lg font-semibold">
+              {CONTACT_INFO.instagramHandle}
             </span>
+            <span className="text-xs sm:text-sm text-gray-400">Instagram</span>
           </motion.a>
         </motion.div>
-      </div>
+      </motion.div>
     </div>
   );
 };

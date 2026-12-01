@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Code2, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -14,8 +14,18 @@ const navLinks = [
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const location = useLocation();
   const menuRef = useRef(null);
+  const lastY = useRef(0);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const delta = y - lastY.current;
+    lastY.current = y;
+    if (Math.abs(delta) < 6) return;
+    setHidden(delta > 0 && y > 140);
+  });
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -37,8 +47,8 @@ const Navbar = () => {
       ref={menuRef}
       className="fixed top-0 w-full z-50"
       initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
+      animate={{ y: hidden && !isMenuOpen ? -96 : 0 }}
+      transition={{ type: "spring", stiffness: 260, damping: 30 }}
     >
       <div className="relative">
         <div className="absolute inset-0 bg-black/50 backdrop-blur-xl" />

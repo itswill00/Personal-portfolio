@@ -8,8 +8,15 @@ import {
 } from "@/components/index";
 import { useSEO } from "@/hooks/useSEO";
 import { useVisitorTracking } from "@/hooks/useVisitorTracking";
-import { Suspense, lazy } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { initSmoothScroll, scrollToTop } from "@/utils/smoothScroll";
+import { AnimatePresence, motion } from "framer-motion";
+import { Suspense, lazy, useEffect } from "react";
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
@@ -21,6 +28,13 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 function AppLayout() {
   useSEO();
   useVisitorTracking();
+  const location = useLocation();
+
+  useEffect(() => initSmoothScroll(), []);
+
+  useEffect(() => {
+    scrollToTop(true);
+  }, [location.pathname]);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -42,7 +56,15 @@ function AppLayout() {
       <main className="flex-grow">
         <ErrorBoundary>
           <Suspense fallback={<Loading />}>
-            <Routes>
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={location.pathname}
+                initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: -10, filter: "blur(4px)" }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              >
+            <Routes location={location}>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/skills" element={<Skills />} />
@@ -50,6 +72,8 @@ function AppLayout() {
               <Route path="/contact" element={<Contact />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
+              </motion.div>
+            </AnimatePresence>
           </Suspense>
         </ErrorBoundary>
       </main>

@@ -1,6 +1,7 @@
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import { fetcher } from "@/utils/helpers";
 import { ExternalLink, Github, Star } from "lucide-react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 import useSWR from "swr";
 
 const USER = import.meta.env.VITE_GITHUB_USERNAME || "itswill00";
@@ -86,6 +87,23 @@ const pickProjects = (repos) =>
     .slice(0, 6);
 
 const RepoCard = ({ repo }) => {
+  const rotX = useSpring(useMotionValue(0), { stiffness: 180, damping: 18 });
+  const rotY = useSpring(useMotionValue(0), { stiffness: 180, damping: 18 });
+
+  const handleTilt = (event) => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    rotX.set(py * -5);
+    rotY.set(px * 7);
+  };
+
+  const resetTilt = () => {
+    rotX.set(0);
+    rotY.set(0);
+  };
+
   const color = LANG_COLOR[repo.language] || "#7c6cff";
   const tags = (repo.topics?.length ? repo.topics : [repo.language])
     .filter(Boolean)
@@ -93,7 +111,12 @@ const RepoCard = ({ repo }) => {
   const initial = repo.name.replace(/[^a-zA-Z0-9]/g, "").charAt(0).toUpperCase();
 
   return (
-    <div className="liquid-glass rounded-2xl overflow-hidden h-full flex flex-col group">
+    <motion.div
+      onPointerMove={handleTilt}
+      onPointerLeave={resetTilt}
+      style={{ rotateX: rotX, rotateY: rotY, transformPerspective: 900 }}
+      className="liquid-glass rounded-2xl overflow-hidden h-full flex flex-col group"
+    >
       <div
         className="relative h-36 flex items-center justify-center overflow-hidden"
         style={{
@@ -162,7 +185,7 @@ const RepoCard = ({ repo }) => {
           )}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
