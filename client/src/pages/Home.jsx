@@ -1,4 +1,3 @@
-import VercelLogo from "@/components/VercelLogo";
 import { CONTACT_INFO } from "@/config/contact";
 import { fetcher, formatRepoCount, isTouchDevice } from "@/utils/helpers";
 import { m } from "framer-motion";
@@ -60,7 +59,7 @@ const Home = () => {
   };
 
   return (
-    <div className="relative overflow-hidden min-h-screen flex items-center justify-center px-4 mt-7 sm:mt-0 md:mt-3 lg:mt-5">
+    <div className="relative overflow-hidden min-h-dvh flex items-center justify-center px-4 mt-7 sm:mt-0 md:mt-3 lg:mt-5">
       <div className="hero-aurora" aria-hidden="true">
         <span className="blob blob-1" />
         <span className="blob blob-2" />
@@ -99,15 +98,16 @@ const Home = () => {
           variants={item}
           className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 relative tracking-tighter"
         >
-          I design &amp; code for web
+          I build for Android &amp; Linux
         </m.h2>
 
         <m.p
           variants={item}
           className="text-lg sm:text-xl md:text-2xl text-gray-400 mb-4 sm:mb-5 max-w-2xl mx-auto px-2 sm:px-4"
         >
-          Front-end developer and interface designer crafting clear, confident
-          products where design, motion and code pull in the same direction.
+          Software engineer working on Android, Linux and the tooling around
+          them: app clients, kernel-adjacent modules and small utilities that
+          make devices behave. Most of it lives in the open.
         </m.p>
 
         <m.div
@@ -117,7 +117,7 @@ const Home = () => {
           <div className="flex justify-center space-x-3 sm:space-x-4">
             <Link
               to="/about"
-              className="px-4 sm:px-6 py-2.5 sm:py-3 bg-white/10 text-white rounded-full text-sm sm:text-base font-medium hover:bg-white/20 transition-colors flex items-center gap-2"
+              className="btn btn-secondary px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base"
             >
               <User className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
               About Me
@@ -130,11 +130,8 @@ const Home = () => {
             aria-label={`Email: ${CONTACT_INFO.email}`}
           >
             <div className="absolute left-0 flex items-center">
-              <div className="w-3 text-gray-500 group-hover:text-white transition-colors">
-                <VercelLogo />
-              </div>
-              <span className="text-lg font-mono text-gray-400 ml-3 group-hover:text-white transition-colors">
-                ~
+              <span className="text-sm font-mono text-gray-500 group-hover:text-white transition-colors">
+                &gt;_
               </span>
             </div>
             <span className="text-gray-400 group-hover:text-white transition-colors ml-4 sm:text-base">
@@ -176,8 +173,8 @@ const Home = () => {
               <span className="text-[11px] sm:text-base font-semibold truncate max-w-full">
                 {displayRepos}
               </span>
-              <span className="hidden sm:block text-xs text-gray-400 truncate">
-                GitHub Projects
+              <span className="text-[10px] sm:text-xs text-gray-400 truncate">
+                Projects
               </span>
             </span>
           </m.a>

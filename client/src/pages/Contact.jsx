@@ -6,7 +6,6 @@ import {
   Edit2,
   Mail,
   MapPin,
-  MessageSquare,
   Send,
   Timer,
   X,
@@ -43,8 +42,8 @@ const Contact = () => {
 
   const sendToAPI = async (data) => {
     if (!API_URL) {
-      // No backend attached: fall back to a pre-filled email so the form
-      // still works on a purely static deployment.
+      // No backend attached: open a pre-filled email straight away so the
+      // form still works on a purely static deployment.
       const subject = encodeURIComponent(data.subject || "Hello Wildhan");
       const body = encodeURIComponent(
         `${data.message}\n\n${data.name} (${data.email})`
@@ -118,6 +117,13 @@ const Contact = () => {
     const snapshot = { ...formData };
     setFormData(INITIAL_FORM);
     setErrors({});
+
+    if (!API_URL) {
+      // Static deployment: no countdown, the mail client opens immediately.
+      sendToAPI(snapshot);
+      return;
+    }
+
     startPending(snapshot);
   };
 
@@ -170,22 +176,23 @@ const Contact = () => {
   const progressPct = (countdown / PENDING_DURATION) * 100;
 
   return (
-    <div className="min-h-screen pt-16 sm:pt-20 px-4 max-w-6xl mx-auto pb-8">
+    <div className="min-h-dvh pt-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pb-8">
       <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
         <m.div
-          className="flex items-center gap-3 mb-8 sm:mb-12"
+          className="mb-8 sm:mb-12"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <MessageSquare className="w-7 h-7 sm:w-8 sm:h-8" />
-          <h2 className="text-3xl sm:text-4xl font-bold gradient-text">
-            Get in Touch
-          </h2>
+          <h1 className="text-4xl font-bold gradient-text">Get in Touch</h1>
+          <p className="text-gray-400 mt-3 max-w-2xl">
+            Freelance work, collaboration or a question about a build. Email is
+            the fastest route; the form drafts one for you.
+          </p>
         </m.div>
 
         <div className="grid lg:grid-cols-[1fr,1.5fr] gap-8 sm:gap-12">
@@ -383,7 +390,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={isSubmitting || !!pendingData}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-white text-black rounded-lg font-medium hover:bg-gray-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
+                className="btn btn-primary w-full px-6 py-3 text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>
@@ -464,7 +471,7 @@ const Contact = () => {
                       <button
                         type="button"
                         onClick={handleEdit}
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors"
+                        className="btn btn-secondary px-4 py-2 text-sm"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                         Edit
@@ -472,7 +479,7 @@ const Contact = () => {
                       <button
                         type="button"
                         onClick={handleCancel}
-                        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-sm font-medium transition-colors border border-red-500/20"
+                        className="btn bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 px-4 py-2 text-sm"
                       >
                         <X className="w-3.5 h-3.5" />
                         Cancel

@@ -1,52 +1,64 @@
-import profileImg from "@/assets/profile/profile.jpg";
+import profileImg from "@/assets/profile/profile.webp";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
+import { fetcher, formatRepoCount } from "@/utils/helpers";
 import { m } from "framer-motion";
-import { Briefcase, Code2, Gauge } from "lucide-react";
+import { Cpu, Lock, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
+import useSWR from "swr";
 
-const achievements = [
-  {
-    icon: <Code2 className="w-6 h-6" />,
-    title: "10+ Projects",
-    description: "Interfaces, dashboards and tools shipped",
-  },
-  {
-    icon: <Briefcase className="w-6 h-6" />,
-    title: "Design + Code",
-    description: "From first wireframe to production build",
-  },
-  {
-    icon: <Gauge className="w-6 h-6" />,
-    title: "Performance",
-    description: "Fast interfaces, measured not guessed",
-  },
-];
+const GITHUB_API = `https://api.github.com/users/${import.meta.env.VITE_GITHUB_USERNAME || "itswill00"}`;
 
 const interests = [
-  "Design Systems",
-  "Accessibility",
-  "Cloud Computing",
-  "DevOps",
-  "Open Source",
-  "Artificial Intelligence",
+  "Android Internals",
+  "Linux Kernel",
+  "Systems Programming",
+  "Reverse Engineering",
+  "Privacy & Security",
+  "Self-hosting",
 ];
 
 const quickFacts = [
   "24 years old, based in Ngawi, East Java",
-  "Front-end development & UI/UX design",
+  "Android platform, Linux and developer tooling",
   "Working in WIB (UTC+7)",
 ];
 
 const About = () => {
+  const { data } = useSWR(GITHUB_API, fetcher, {
+    revalidateOnFocus: false,
+    dedupingInterval: 300000,
+    errorRetryCount: 2,
+  });
+
+  const repoCount = data?.public_repos
+    ? `${formatRepoCount(data.public_repos)} Repositories`
+    : "Open-source Repositories";
+
+  const achievements = [
+    {
+      icon: <Terminal className="w-6 h-6" />,
+      title: repoCount,
+      description: "Apps, modules and ports, kept in the open",
+    },
+    {
+      icon: <Cpu className="w-6 h-6" />,
+      title: "Android & Linux",
+      description: "From the app layer down to the boot image",
+    },
+    {
+      icon: <Lock className="w-6 h-6" />,
+      title: "Reproducible Builds",
+      description: "If it cannot be rebuilt, it is not finished",
+    },
+  ];
+
   return (
-    <div className="min-h-screen pt-20 px-4 max-w-4xl mx-auto pb-8">
+    <div className="min-h-dvh pt-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pb-8">
       <ScrollAnimation>
-        <m.h2 className="text-4xl font-bold mb-8 gradient-text">
-          About Me
-        </m.h2>
+        <h1 className="text-4xl font-bold mb-10 gradient-text">About Me</h1>
       </ScrollAnimation>
 
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid md:grid-cols-2 gap-10">
         <ScrollAnimation>
           <div className="aspect-square overflow-hidden rounded-2xl">
             <img
@@ -54,48 +66,37 @@ const About = () => {
               alt="Muhammad Wildhan Anatayya"
               width={600}
               height={600}
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
             />
           </div>
-          <p className="mt-3 text-[11px] tracking-wide text-gray-500">
-            Photo:{" "}
-            <a
-              href="https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_at_Irving_Plaza.jpg"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline decoration-gray-700 underline-offset-2 hover:text-gray-300"
-            >
-              petercruise
-            </a>{" "}
-            · CC BY 2.0
-          </p>
         </ScrollAnimation>
 
         <ScrollAnimation className="space-y-6">
           <div className="space-y-4">
             <p className="text-gray-300 leading-relaxed">
-              Hi, I&apos;m Wildhan, a front-end developer and interface designer.
-              I care about the details that make a product feel inevitable:
-              the type scale, the spacing, the timing of a transition, and the
-              code underneath it all.
+              Hi, I&apos;m Wildhan, a software engineer working mostly on Android
+              and Linux. I like problems that sit close to the system: a device
+              that will not boot, a module that has to hook the right process, a
+              build that must reproduce exactly.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              I work end to end: research and wireframes first, then a design
-              system, then a clean, accessible build. I like projects where the
-              design and the implementation are one conversation instead of two
-              handoffs.
+              I work across the stack of a device project: Kotlin and Compose on
+              the app side, Python and FastAPI when it needs a service, Shell and
+              a lot of reading once it touches the kernel, the recovery or the
+              image.
             </p>
             <p className="text-gray-300 leading-relaxed">
-              These days I build with React, modern CSS and a bit of motion,
-              with performance and accessibility treated as part of the design
-              rather than a checklist at the end.
+              Most of what I ship is open source, from an Ubuntu Touch port for
+              the Redmi Note 14 to LSPosed modules and small utilities. I care
+              about clear code, reproducible builds and software that keeps
+              working after the demo.
             </p>
           </div>
 
-          <div className="pt-4">
-            <h3 className="text-2xl font-semibold mb-4 gradient-text">
+          <div className="pt-2">
+            <h2 className="text-2xl font-semibold mb-4 gradient-text">
               Quick Facts
-            </h3>
+            </h2>
             <ul className="list-none space-y-3">
               {quickFacts.map((fact) => (
                 <m.li
@@ -109,10 +110,10 @@ const About = () => {
             </ul>
           </div>
 
-          <div className="flex justify-start space-x-4">
+          <div className="flex justify-start">
             <Link
               to="/skills"
-              className="px-6 py-3 bg-white/10 text-white rounded-full font-medium hover:bg-white/20 transition-colors"
+              className="btn btn-secondary px-6 py-3 text-sm"
             >
               My Skills
             </Link>
@@ -122,9 +123,9 @@ const About = () => {
 
       <ScrollAnimation>
         <div className="mt-16">
-          <h3 className="text-2xl font-semibold mb-8 gradient-text">
-            Achievements
-          </h3>
+          <h2 className="text-2xl font-semibold mb-8 gradient-text">
+            What I Work On
+          </h2>
           <div className="grid md:grid-cols-3 gap-6">
             {achievements.map((achievement) => (
               <div
@@ -132,9 +133,9 @@ const About = () => {
                 className="liquid-glass p-6 rounded-2xl"
               >
                 <div className="text-white mb-4">{achievement.icon}</div>
-                <h4 className="text-xl font-semibold mb-2">
+                <h3 className="text-xl font-semibold mb-2">
                   {achievement.title}
-                </h4>
+                </h3>
                 <p className="text-gray-400">{achievement.description}</p>
               </div>
             ))}
@@ -144,9 +145,9 @@ const About = () => {
 
       <ScrollAnimation>
         <div className="mt-16">
-          <h3 className="text-2xl font-semibold mb-8 gradient-text">
+          <h2 className="text-2xl font-semibold mb-8 gradient-text">
             Areas of Interest
-          </h3>
+          </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {interests.map((interest) => (
               <div

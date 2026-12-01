@@ -29,20 +29,20 @@ const Footer = () => {
     <footer className="relative mt-20 sm:mt-24">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-xl" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 py-10 sm:py-12 text-center md:text-left">
           {/* Brand */}
           <div className="space-y-3">
             <Link
               to="/"
-              className="flex items-center justify-center md:justify-start space-x-3"
+              className="inline-flex min-h-[44px] items-center justify-center md:justify-start space-x-3"
             >
               <Code2 className="w-8 h-8 text-white" aria-hidden="true" />
               <span className="text-xl font-bold text-white">Wildhan</span>
             </Link>
             <p className="text-sm text-gray-400 max-w-xs mx-auto md:mx-0">
-              Front-end developer &amp; interface designer based in Ngawi, East
-              Java, Indonesia.
+              Software engineer working on Android, Linux and open source. Based
+              in Ngawi, East Java, Indonesia.
             </p>
           </div>
 
@@ -53,7 +53,7 @@ const Footer = () => {
               <li>
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
-                  className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+                  className="inline-flex min-h-[44px] items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
                   aria-label="Email Wildhan"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
@@ -66,12 +66,12 @@ const Footer = () => {
           {/* Quick links */}
           <div className="space-y-3">
             <h3 className="text-sm font-semibold text-white">Quick Links</h3>
-            <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2">
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-0 md:justify-items-start">
               {columns.flat().map((link) => (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                  className="inline-flex items-center min-h-[44px] px-1 text-sm text-gray-400 hover:text-white transition-colors sm:min-h-0 sm:py-0"
                 >
                   {link.name}
                 </Link>
@@ -82,14 +82,14 @@ const Footer = () => {
           {/* Social */}
           <div className="space-y-3">
             <h3 className="text-sm font-semibold text-white">Social</h3>
-            <div className="flex items-center justify-center md:justify-start gap-5">
+            <div className="flex items-center justify-center md:justify-start gap-1">
               {socials.map(({ href, label, Icon }) => (
                 <a
                   key={label}
                   href={href}
                   target={href.startsWith("mailto:") ? undefined : "_blank"}
                   rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                  className="text-gray-400 hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center w-11 h-11 text-gray-400 hover:text-white transition-colors"
                   aria-label={label}
                 >
                   <Icon className="w-5 h-5" aria-hidden="true" />
@@ -116,6 +116,18 @@ const Footer = () => {
               Wildhan · Portfolio
             </span>
           </div>
+          <p className="mt-4 text-center text-xs text-gray-400">
+            Portrait:{" "}
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_at_Irving_Plaza.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-gray-700 underline-offset-2 hover:text-gray-300"
+            >
+              petercruise
+            </a>{" "}
+            · CC BY 2.0
+          </p>
         </div>
       </div>
     </footer>

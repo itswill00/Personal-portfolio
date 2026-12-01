@@ -1,6 +1,6 @@
 # wldnanatayya.com
 
-Portfolio for **Muhammad Wildhan Anatayya**, a front-end developer and interface designer based in Ngawi, East Java.
+Portfolio for **Muhammad Wildhan Anatayya**, a software engineer working on Android and Linux, based in Ngawi, East Java.
 
 Built with React, Vite, Tailwind CSS and Framer Motion. Deployed as a static build behind nginx.
 
