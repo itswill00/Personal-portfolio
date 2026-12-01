@@ -9,6 +9,8 @@ const REPOS_API = `https://api.github.com/users/${USER}/repos?per_page=100&sort=
 
 const EXCLUDED = new Set([USER.toLowerCase(), "personal-portfolio"]);
 
+const cleanText = (text) => (text ? text.replace(/\s*[\u2014\u2013]\s*/g, ", ") : "");
+
 const LANG_COLOR = {
   JavaScript: "#f1e05a",
   TypeScript: "#3178c6",
@@ -148,7 +150,8 @@ const RepoCard = ({ repo }) => {
         </div>
 
         <p className="text-sm text-gray-400 mb-4 flex-grow line-clamp-3">
-          {repo.description || "No description yet. Open the repo to see the code."}
+          {cleanText(repo.description) ||
+            "No description yet. Open the repo to see the code."}
         </p>
 
         <div className="flex flex-wrap gap-2 mb-4">
@@ -200,7 +203,7 @@ const Projects = () => {
   const projects = repos.length ? repos : FALLBACK;
 
   return (
-    <div className="min-h-screen pt-20 px-4 max-w-6xl mx-auto pb-20">
+    <div className="min-h-screen pt-20 px-4 max-w-6xl mx-auto pb-8">
       <ScrollAnimation>
         <h2 className="text-4xl font-bold mb-3 gradient-text">
           Featured Projects
