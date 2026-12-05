@@ -1,15 +1,8 @@
 import { CONTACT_INFO, OFFICE_HOURS } from "@/config/contact";
+import { ScrollAnimation } from "@/components/ScrollAnimation";
 import { validateContactForm } from "@/utils/helpers";
 import { AnimatePresence, m } from "framer-motion";
-import {
-  Clock,
-  Edit2,
-  Mail,
-  MapPin,
-  Send,
-  Timer,
-  X,
-} from "lucide-react";
+import { Clock, Edit2, Mail, MapPin, Send, Timer, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -46,7 +39,7 @@ const Contact = () => {
       // form still works on a purely static deployment.
       const subject = encodeURIComponent(data.subject || "Hello Wildhan");
       const body = encodeURIComponent(
-        `${data.message}\n\n${data.name} (${data.email})`
+        `${data.message}\n\n${data.name} (${data.email})`,
       );
       window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
       setSubmitStatus("success");
@@ -175,343 +168,294 @@ const Contact = () => {
 
   const progressPct = (countdown / PENDING_DURATION) * 100;
 
-  const EASE = [0.22, 1, 0.36, 1];
-
   return (
     <div className="min-h-dvh pt-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pb-8">
-      <m.div
-        initial="hidden"
-        animate="visible"
-        variants={{
-          hidden: {},
-          visible: { transition: { staggerChildren: 0.12 } },
-        }}
-      >
-        <m.div
-          className="mb-8 sm:mb-12"
-          variants={{
-            hidden: { opacity: 0, x: -28 },
-            visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: EASE } },
-          }}
-        >
+      <ScrollAnimation>
+        <div className="mb-8 sm:mb-12">
           <h1 className="text-4xl font-bold gradient-text">Get in Touch</h1>
           <p className="text-gray-400 mt-3 max-w-2xl">
             Freelance work, collaboration or a question about a build. Email is
             the fastest route; the form drafts one for you.
           </p>
-        </m.div>
+        </div>
+      </ScrollAnimation>
 
-        <div className="grid lg:grid-cols-[1fr,1.5fr] gap-8 sm:gap-12">
-          {/* Left: contact info */}
-          <div className="space-y-6 sm:space-y-8">
-            <m.div
-              variants={{
-                hidden: { opacity: 0, x: -28 },
-                visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: EASE } },
-              }}
-              className="liquid-glass p-5 sm:p-6 rounded-2xl"
-            >
-              <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
-                Contact Information
-              </h2>
-              <m.div
-                className="space-y-3 sm:space-y-4"
-                variants={{
-                  hidden: {},
-                  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-                }}
-              >
-                {contactInfo.map((info) => (
-                  <m.div
-                    key={info.label}
-                    variants={{
-                      hidden: { opacity: 0, x: -16 },
-                      visible: {
-                        opacity: 1,
-                        x: 0,
-                        transition: { duration: 0.45, ease: EASE },
-                      },
-                    }}
-                    className="group"
-                  >
-                    {info.link ? (
-                      <a
-                        href={info.link}
-                        className="flex items-center space-x-3 p-2 sm:p-3 rounded-lg hover:bg-white/5 transition-colors"
-                      >
-                        <div className="text-gray-400 group-hover:text-white transition-colors">
-                          {info.icon}
-                        </div>
-                        <div>
-                          <p className="text-xs sm:text-sm text-gray-400">
-                            {info.label}
-                          </p>
-                          <p className="text-sm sm:text-base text-white">
-                            {info.value}
-                          </p>
-                        </div>
-                      </a>
-                    ) : (
-                      <div className="flex items-center space-x-3 p-2 sm:p-3">
-                        <div className="text-gray-400">{info.icon}</div>
-                        <div>
-                          <p className="text-xs sm:text-sm text-gray-400">
-                            {info.label}
-                          </p>
-                          <p className="text-sm sm:text-base text-white">
-                            {info.value}
-                          </p>
-                        </div>
+      <div className="grid lg:grid-cols-[1fr,1.5fr] gap-8 sm:gap-12">
+        {/* Left: contact info */}
+        <ScrollAnimation delay={0.05} className="space-y-6 sm:space-y-8">
+          <div className="liquid-glass p-5 sm:p-6 rounded-2xl">
+            <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
+              Contact Information
+            </h2>
+            <div className="space-y-3 sm:space-y-4">
+              {contactInfo.map((info) => (
+                <div key={info.label} className="group">
+                  {info.link ? (
+                    <a
+                      href={info.link}
+                      className="flex items-center space-x-3 p-2 sm:p-3 rounded-lg hover:bg-white/5 transition-colors"
+                    >
+                      <div className="text-gray-400 group-hover:text-white transition-colors">
+                        {info.icon}
                       </div>
-                    )}
-                  </m.div>
-                ))}
-              </m.div>
-            </m.div>
-
-            <m.div
-              variants={{
-                hidden: { opacity: 0, x: -28 },
-                visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: EASE } },
-              }}
-              className="liquid-glass p-5 sm:p-6 rounded-2xl"
-            >
-              <h2 className="text-lg sm:text-xl font-semibold mb-4">
-                Office Hours
-              </h2>
-              <div className="space-y-2 text-gray-400 text-sm sm:text-base">
-                <p>{OFFICE_HOURS.weekday}</p>
-                <p>{OFFICE_HOURS.saturday}</p>
-                <p>{OFFICE_HOURS.sunday}</p>
-              </div>
-            </m.div>
+                      <div>
+                        <p className="text-xs sm:text-sm text-gray-400">
+                          {info.label}
+                        </p>
+                        <p className="text-sm sm:text-base text-white">
+                          {info.value}
+                        </p>
+                      </div>
+                    </a>
+                  ) : (
+                    <div className="flex items-center space-x-3 p-2 sm:p-3">
+                      <div className="text-gray-400">{info.icon}</div>
+                      <div>
+                        <p className="text-xs sm:text-sm text-gray-400">
+                          {info.label}
+                        </p>
+                        <p className="text-sm sm:text-base text-white">
+                          {info.value}
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Right: form box · pending card lives inside here */}
-          <m.div
-            variants={{
-              hidden: { opacity: 0, x: 32 },
-              visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: EASE } },
-            }}
-            className="liquid-glass p-6 sm:p-8 rounded-2xl lg:self-start"
-          >
-            <h2 className="text-lg sm:text-xl font-semibold mb-6">
-              Send a Message
+          <div className="liquid-glass p-5 sm:p-6 rounded-2xl">
+            <h2 className="text-lg sm:text-xl font-semibold mb-4">
+              Office Hours
             </h2>
+            <div className="space-y-2 text-gray-400 text-sm sm:text-base">
+              <p>{OFFICE_HOURS.weekday}</p>
+              <p>{OFFICE_HOURS.saturday}</p>
+              <p>{OFFICE_HOURS.sunday}</p>
+            </div>
+          </div>
+        </ScrollAnimation>
 
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-5 sm:space-y-6"
-              noValidate
-            >
-              <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium mb-2"
-                  >
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.name ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors text-sm sm:text-base`}
-                    value={formData.name}
-                    onChange={handleChange("name")}
-                  />
-                  {errors.name && (
-                    <p className="mt-1 text-xs text-red-400">{errors.name}</p>
-                  )}
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium mb-2"
-                  >
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.email ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors text-sm sm:text-base`}
-                    value={formData.email}
-                    onChange={handleChange("email")}
-                  />
-                  {errors.email && (
-                    <p className="mt-1 text-xs text-red-400">{errors.email}</p>
-                  )}
-                </div>
-              </div>
+        {/* Right: form box · pending card lives inside here */}
+        <ScrollAnimation
+          delay={0.1}
+          className="liquid-glass p-6 sm:p-8 rounded-2xl lg:self-start"
+        >
+          <h2 className="text-lg sm:text-xl font-semibold mb-6">
+            Send a Message
+          </h2>
 
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-5 sm:space-y-6"
+            noValidate
+          >
+            <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
               <div>
                 <label
-                  htmlFor="subject"
+                  htmlFor="name"
                   className="block text-sm font-medium mb-2"
                 >
-                  Subject
+                  Name
                 </label>
                 <input
                   type="text"
-                  id="subject"
-                  className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.subject ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors text-sm sm:text-base`}
-                  value={formData.subject}
-                  onChange={handleChange("subject")}
+                  id="name"
+                  className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.name ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors text-sm sm:text-base`}
+                  value={formData.name}
+                  onChange={handleChange("name")}
                 />
-                {errors.subject && (
-                  <p className="mt-1 text-xs text-red-400">{errors.subject}</p>
+                {errors.name && (
+                  <p className="mt-1 text-xs text-red-400">{errors.name}</p>
                 )}
               </div>
-
               <div>
                 <label
-                  htmlFor="message"
+                  htmlFor="email"
                   className="block text-sm font-medium mb-2"
                 >
-                  Message
+                  Email
                 </label>
-                <textarea
-                  id="message"
-                  rows={5}
-                  className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.message ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors resize-none text-sm sm:text-base`}
-                  value={formData.message}
-                  onChange={handleChange("message")}
+                <input
+                  type="email"
+                  id="email"
+                  className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.email ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors text-sm sm:text-base`}
+                  value={formData.email}
+                  onChange={handleChange("email")}
                 />
-                {errors.message && (
-                  <p className="mt-1 text-xs text-red-400">{errors.message}</p>
+                {errors.email && (
+                  <p className="mt-1 text-xs text-red-400">{errors.email}</p>
                 )}
               </div>
+            </div>
 
-              {submitStatus === "success" && (
-                <m.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-sm"
-                >
-                  Message sent successfully! I&apos;ll get back to you soon.
-                </m.div>
-              )}
-
-              {submitStatus === "error" && (
-                <m.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm"
-                >
-                  Failed to send message. Please try emailing directly at{" "}
-                  <a
-                    href={`mailto:${CONTACT_INFO.email}`}
-                    className="underline hover:text-red-300"
-                  >
-                    {CONTACT_INFO.email}
-                  </a>
-                </m.div>
-              )}
-
-              <button
-                type="submit"
-                disabled={isSubmitting || !!pendingData}
-                className="btn btn-primary w-full px-6 py-3 text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+            <div>
+              <label
+                htmlFor="subject"
+                className="block text-sm font-medium mb-2"
               >
-                {isSubmitting ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    Send Message
-                  </>
-                )}
-              </button>
+                Subject
+              </label>
+              <input
+                type="text"
+                id="subject"
+                className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.subject ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors text-sm sm:text-base`}
+                value={formData.subject}
+                onChange={handleChange("subject")}
+              />
+              {errors.subject && (
+                <p className="mt-1 text-xs text-red-400">{errors.subject}</p>
+              )}
+            </div>
 
-              {/* Pending card · inside the form box, below the button */}
-              <AnimatePresence>
-                {pendingData && (
-                  <m.div
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 12 }}
-                    transition={{ duration: 0.3 }}
-                    className="border border-amber-500/30 bg-amber-500/5 rounded-xl p-4"
-                  >
-                    {/* Header */}
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2 text-amber-400">
-                        <Timer className="w-4 h-4 shrink-0" />
-                        <span className="text-sm font-medium">
-                          Sending in {countdown}s, you can still edit or cancel
-                        </span>
-                      </div>
-                      <span className="text-amber-400 font-mono font-bold tabular-nums text-sm ml-2 shrink-0">
-                        {countdown}s
+            <div>
+              <label
+                htmlFor="message"
+                className="block text-sm font-medium mb-2"
+              >
+                Message
+              </label>
+              <textarea
+                id="message"
+                rows={5}
+                className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border ${errors.message ? "border-red-500" : "border-white/10"} focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors resize-none text-sm sm:text-base`}
+                value={formData.message}
+                onChange={handleChange("message")}
+              />
+              {errors.message && (
+                <p className="mt-1 text-xs text-red-400">{errors.message}</p>
+              )}
+            </div>
+
+            {submitStatus === "success" && (
+              <m.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="p-4 bg-green-500/10 border border-green-500/20 rounded-lg text-green-400 text-sm"
+              >
+                Message sent successfully! I&apos;ll get back to you soon.
+              </m.div>
+            )}
+
+            {submitStatus === "error" && (
+              <m.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm"
+              >
+                Failed to send message. Please try emailing directly at{" "}
+                <a
+                  href={`mailto:${CONTACT_INFO.email}`}
+                  className="underline hover:text-red-300"
+                >
+                  {CONTACT_INFO.email}
+                </a>
+              </m.div>
+            )}
+
+            <button
+              type="submit"
+              disabled={isSubmitting || !!pendingData}
+              className="btn btn-primary w-full px-6 py-3 text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isSubmitting ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  <Send className="w-4 h-4" />
+                  Send Message
+                </>
+              )}
+            </button>
+
+            {/* Pending card · inside the form box, below the button */}
+            <AnimatePresence>
+              {pendingData && (
+                <m.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 12 }}
+                  transition={{ duration: 0.3 }}
+                  className="border border-amber-500/30 bg-amber-500/5 rounded-xl p-4"
+                >
+                  {/* Header */}
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2 text-amber-400">
+                      <Timer className="w-4 h-4 shrink-0" />
+                      <span className="text-sm font-medium">
+                        Sending in {countdown}s, you can still edit or cancel
                       </span>
                     </div>
+                    <span className="text-amber-400 font-mono font-bold tabular-nums text-sm ml-2 shrink-0">
+                      {countdown}s
+                    </span>
+                  </div>
 
-                    {/* Progress bar */}
-                    <div className="w-full h-1 bg-white/10 rounded-full mb-4 overflow-hidden">
-                      <m.div
-                        className="h-full bg-amber-400 rounded-full"
-                        initial={{ width: "100%" }}
-                        animate={{ width: `${progressPct}%` }}
-                        transition={{ duration: 0.9, ease: "linear" }}
-                      />
-                    </div>
+                  {/* Progress bar */}
+                  <div className="w-full h-1 bg-white/10 rounded-full mb-4 overflow-hidden">
+                    <m.div
+                      className="h-full bg-amber-400 rounded-full"
+                      initial={{ width: "100%" }}
+                      animate={{ width: `${progressPct}%` }}
+                      transition={{ duration: 0.9, ease: "linear" }}
+                    />
+                  </div>
 
-                    {/* Data preview */}
-                    <div className="grid grid-cols-2 gap-2 mb-4 text-sm">
-                      <div className="bg-white/5 rounded-lg px-3 py-2">
-                        <p className="text-gray-400 text-xs mb-0.5">Name</p>
-                        <p className="text-white truncate">
-                          {pendingData.name}
-                        </p>
-                      </div>
-                      <div className="bg-white/5 rounded-lg px-3 py-2">
-                        <p className="text-gray-400 text-xs mb-0.5">Email</p>
-                        <p className="text-white truncate">
-                          {pendingData.email}
-                        </p>
-                      </div>
-                      <div className="bg-white/5 rounded-lg px-3 py-2">
-                        <p className="text-gray-400 text-xs mb-0.5">Subject</p>
-                        <p className="text-white truncate">
-                          {pendingData.subject}
-                        </p>
-                      </div>
-                      <div className="bg-white/5 rounded-lg px-3 py-2">
-                        <p className="text-gray-400 text-xs mb-0.5">Message</p>
-                        <p className="text-white line-clamp-1">
-                          {pendingData.message}
-                        </p>
-                      </div>
+                  {/* Data preview */}
+                  <div className="grid grid-cols-2 gap-2 mb-4 text-sm">
+                    <div className="bg-white/5 rounded-lg px-3 py-2">
+                      <p className="text-gray-400 text-xs mb-0.5">Name</p>
+                      <p className="text-white truncate">{pendingData.name}</p>
                     </div>
+                    <div className="bg-white/5 rounded-lg px-3 py-2">
+                      <p className="text-gray-400 text-xs mb-0.5">Email</p>
+                      <p className="text-white truncate">{pendingData.email}</p>
+                    </div>
+                    <div className="bg-white/5 rounded-lg px-3 py-2">
+                      <p className="text-gray-400 text-xs mb-0.5">Subject</p>
+                      <p className="text-white truncate">
+                        {pendingData.subject}
+                      </p>
+                    </div>
+                    <div className="bg-white/5 rounded-lg px-3 py-2">
+                      <p className="text-gray-400 text-xs mb-0.5">Message</p>
+                      <p className="text-white line-clamp-1">
+                        {pendingData.message}
+                      </p>
+                    </div>
+                  </div>
 
-                    {/* Actions */}
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={handleEdit}
-                        className="btn btn-secondary px-4 py-2 text-sm"
-                      >
-                        <Edit2 className="w-3.5 h-3.5" />
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleCancel}
-                        className="btn bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 px-4 py-2 text-sm"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                        Cancel
-                      </button>
-                    </div>
-                  </m.div>
-                )}
-              </AnimatePresence>
-            </form>
-          </m.div>
-        </div>
-      </m.div>
+                  {/* Actions */}
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={handleEdit}
+                      className="btn btn-secondary px-4 py-2 text-sm"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleCancel}
+                      className="btn bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 px-4 py-2 text-sm"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                      Cancel
+                    </button>
+                  </div>
+                </m.div>
+              )}
+            </AnimatePresence>
+          </form>
+        </ScrollAnimation>
+      </div>
     </div>
   );
 };

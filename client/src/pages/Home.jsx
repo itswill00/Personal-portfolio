@@ -124,23 +124,13 @@ const Home = () => {
           className="flex flex-col items-center gap-4 sm:gap-6"
         >
           <div className="flex justify-center space-x-3 sm:space-x-4">
-            <m.span
-              whileHover={{ scale: 1.04, y: -2 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 400, damping: 22 }}
-              className="inline-flex"
+            <Link
+              to="/about"
+              className="btn btn-secondary px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base"
             >
-              <Link
-                to="/about"
-                className="btn btn-secondary px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base group/btn"
-              >
-                <User
-                  className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover/btn:-rotate-12"
-                  aria-hidden="true"
-                />
-                About Me
-              </Link>
-            </m.span>
+              <User className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+              About Me
+            </Link>
           </div>
 
           <button
@@ -207,18 +197,14 @@ const Home = () => {
               rel="noopener noreferrer"
               data-lens
               className="liquid-glass flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 w-full rounded-2xl px-2 py-3 sm:px-4 sm:py-3.5 text-center sm:text-left group"
-              whileHover={{ y: -4, scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 340, damping: 22 }}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.985 }}
+              transition={{ type: "spring", stiffness: 320, damping: 24 }}
               aria-label={label}
             >
-              <m.div
-                className="p-2.5 rounded-xl bg-white/[0.04] shrink-0 transition-colors"
-                whileHover={{ rotate: -8, scale: 1.1 }}
-                transition={{ type: "spring", stiffness: 400, damping: 15 }}
-              >
+              <div className="p-2.5 rounded-xl bg-white/[0.04] shrink-0 transition-colors">
                 <Icon className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
-              </m.div>
+              </div>
               <span className="flex min-w-0 flex-col items-center sm:items-start leading-tight">
                 <span className="text-[11px] sm:text-base font-semibold truncate max-w-full">
                   {value}

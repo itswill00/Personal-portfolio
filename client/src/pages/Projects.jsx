@@ -1,7 +1,6 @@
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import { fetcher } from "@/utils/helpers";
 import { ExternalLink, Github, Star } from "lucide-react";
-import { m } from "framer-motion";
 import useSWR from "swr";
 
 const USER = import.meta.env.VITE_GITHUB_USERNAME || "itswill00";
@@ -10,8 +9,6 @@ const REPOS_API = `https://api.github.com/users/${USER}/repos?per_page=100&sort=
 const EXCLUDED = new Set([USER.toLowerCase(), "personal-portfolio"]);
 
 const cleanText = (text) => (text ? text.replace(/\s*[\u2014\u2013]\s*/g, ", ") : "");
-
-const EASE = [0.22, 1, 0.36, 1];
 
 const relativeTime = (iso) => {
   if (!iso) return "";
@@ -99,39 +96,19 @@ const pickProjects = (repos) =>
     })
     .slice(0, 6);
 
-const gridContainer = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
-};
-
-const cardVariant = {
-  hidden: { opacity: 0, y: 44, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.7, ease: EASE },
-  },
-};
-
 const RepoCard = ({ repo }) => {
   const color = LANG_COLOR[repo.language] || "#7c6cff";
   const tags = (repo.topics || []).filter(Boolean).slice(0, 4);
 
   return (
-    <m.div
-      variants={cardVariant}
-      whileHover={{ y: -4, scale: 1.015 }}
-      transition={{ type: "spring", stiffness: 320, damping: 26 }}
-      className="liquid-glass rounded-2xl overflow-hidden h-full flex flex-col group"
-    >
+    <div className="liquid-glass rounded-2xl overflow-hidden h-full flex flex-col group">
       <div
         className="relative h-28 px-5 py-4 flex flex-col justify-between overflow-hidden"
         style={{
           background: `radial-gradient(120% 140% at 15% 0%, ${color}2e, transparent 62%), linear-gradient(140deg, #121218, #0a0a0f)`,
         }}
       >
-        <m.div
+        <div
           className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
           style={{
             background: `radial-gradient(140% 120% at 50% 120%, ${color}30, transparent 60%)`,
@@ -202,7 +179,7 @@ const RepoCard = ({ repo }) => {
           )}
         </div>
       </div>
-    </m.div>
+    </div>
   );
 };
 
@@ -236,20 +213,14 @@ const Projects = () => {
       </ScrollAnimation>
 
       {isLoading && !data && (
-        <m.div
-          variants={gridContainer}
-          initial="hidden"
-          animate="visible"
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {Array.from({ length: 3 }).map((_, i) => (
-            <m.div
+            <div
               key={i}
-              variants={cardVariant}
               className="liquid-glass rounded-2xl h-80 animate-pulse opacity-60"
             />
           ))}
-        </m.div>
+        </div>
       )}
 
       {error && !data && (
@@ -258,17 +229,11 @@ const Projects = () => {
         </p>
       )}
 
-      <m.div
-        variants={gridContainer}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-60px" }}
-        className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-      >
+      <ScrollAnimation className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {projects.map((project) => (
           <RepoCard key={project.id || project.name} repo={project} />
         ))}
-      </m.div>
+      </ScrollAnimation>
     </div>
   );
 };

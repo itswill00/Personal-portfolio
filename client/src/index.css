@@ -121,7 +121,10 @@ body {
   position: absolute;
   border-radius: 50%;
   opacity: 0.5;
-  mix-blend-mode: screen;
+  /* No mix-blend-mode: blending large layers on every scroll frame is the
+     single biggest scroll cost on the landing page. The blobs are additive
+     radial glows over near-black already, so normal compositing looks the
+     same and stays smooth. */
   will-change: transform;
 }
 
@@ -219,8 +222,10 @@ body {
   border-radius: inherit;
 }
 
-/* Only on-screen glass pays for the backdrop pass. */
-.liquid-glass.glass-on::before {
+/* Backdrop blur is reserved for the hero lens cards. A blur layer per card
+   is the main scroll cost: nested glass grids already read as glass from
+   their gradient + rim, so they skip the pass and stay smooth. */
+.liquid-glass[data-lens].glass-on::before {
   -webkit-backdrop-filter: blur(3px) saturate(180%) brightness(1.06);
   backdrop-filter: blur(3px) saturate(180%) brightness(1.06);
 }
@@ -231,6 +236,14 @@ html.is-refracting .liquid-glass[data-lens].glass-on::before {
   -webkit-backdrop-filter: blur(1.5px) saturate(185%) brightness(1.06);
   backdrop-filter:
     blur(1.5px) saturate(185%) brightness(1.06) url(#lg-refract);
+}
+
+/* The SVG displacement filter is far too heavy to re-sample every scroll
+   frame. Swap it for a cheap blur while the page is moving; it snaps back
+   the moment scrolling stops. */
+html.is-scrolling.is-refracting .liquid-glass[data-lens].glass-on::before {
+  -webkit-backdrop-filter: blur(3px) saturate(180%) brightness(1.06);
+  backdrop-filter: blur(3px) saturate(180%) brightness(1.06);
 }
 
 .liquid-glass::after {
@@ -276,7 +289,7 @@ html.is-refracting .liquid-glass[data-lens].glass-on::before {
 }
 
 @media (max-width: 640px) {
-  .liquid-glass.glass-on::before {
+  .liquid-glass[data-lens].glass-on::before {
     -webkit-backdrop-filter: blur(6px) saturate(160%);
     backdrop-filter: blur(6px) saturate(160%);
   }

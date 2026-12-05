@@ -15,7 +15,7 @@ import {
   domAnimation,
   m,
 } from "framer-motion";
-import { Suspense, lazy, useEffect, useRef } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import {
   BrowserRouter,
   Route,
@@ -30,34 +30,11 @@ const Projects = lazy(() => import("./pages/Projects"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
-/* Page order for directional transitions */
-const PAGE_ORDER = {
-  "/": 0,
-  "/about": 1,
-  "/skills": 2,
-  "/projects": 3,
-  "/contact": 4,
-};
+const EASE = [0.22, 1, 0.36, 1];
 
 function AppLayout() {
   useSEO();
   const location = useLocation();
-  const prevIdx = useRef(PAGE_ORDER[location.pathname] ?? 0);
-  const dir = useRef(0);
-
-  /* Compute slide direction during render (before effect runs) */
-  const idx = PAGE_ORDER[location.pathname] ?? -1;
-  if (idx !== prevIdx.current) {
-    const prev = prevIdx.current;
-    dir.current = prev === -1 || idx === -1 ? 0 : idx > prev ? 1 : -1;
-    prevIdx.current = idx;
-  }
-
-  const pageVariants = {
-    initial: { opacity: 0, x: dir.current * 24, y: 0 },
-    animate: { opacity: 1, x: 0, y: 0 },
-    exit: { opacity: 0, x: -dir.current * 20, y: 0 },
-  };
 
   useEffect(() => initSmoothScroll(), []);
 
@@ -92,14 +69,13 @@ function AppLayout() {
       <main id="main" className="flex-grow">
         <ErrorBoundary>
           <Suspense fallback={<Loading />}>
-            <AnimatePresence mode="wait" initial={false} custom={dir.current}>
+            <AnimatePresence mode="wait" initial={false}>
               <m.div
                 key={location.pathname}
-                variants={pageVariants}
-                initial="initial"
-                animate="animate"
-                exit="exit"
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: EASE }}
               >
             <Routes location={location}>
               <Route path="/" element={<Home />} />
