@@ -8,6 +8,8 @@ import useSWR from "swr";
 
 const GITHUB_API = `https://api.github.com/users/${import.meta.env.VITE_GITHUB_USERNAME || "itswill00"}`;
 
+const EASE = [0.22, 1, 0.36, 1];
+
 const interests = [
   "Android Internals",
   "Linux Kernel",
@@ -22,6 +24,36 @@ const quickFacts = [
   "Android platform, Linux and developer tooling",
   "Working in WIB (UTC+7)",
 ];
+
+const listContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
+};
+
+const listItem = {
+  hidden: { opacity: 0, x: -18 },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.55, ease: EASE } },
+};
+
+const cardItem = {
+  hidden: { opacity: 0, y: 32, scale: 0.97 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.7, ease: EASE },
+  },
+};
+
+const chipItem = {
+  hidden: { opacity: 0, y: 14, scale: 0.94 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.5, ease: EASE },
+  },
+};
 
 const About = () => {
   const { data } = useSWR(GITHUB_API, fetcher, {
@@ -59,19 +91,19 @@ const About = () => {
       </ScrollAnimation>
 
       <div className="grid md:grid-cols-2 gap-10">
-        <ScrollAnimation>
-          <div className="aspect-square overflow-hidden rounded-2xl">
+        <ScrollAnimation direction="left" distance={48}>
+          <div className="aspect-square overflow-hidden rounded-2xl group">
             <img
               src={profileImg}
               alt="Muhammad Wildhan Anatayya"
               width={600}
               height={600}
-              className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-500"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
             />
           </div>
         </ScrollAnimation>
 
-        <ScrollAnimation className="space-y-6">
+        <ScrollAnimation direction="right" distance={48} className="space-y-6">
           <div className="space-y-4">
             <p className="text-gray-300 leading-relaxed">
               Hi, I&apos;m Wildhan, a software engineer working mostly on Android
@@ -97,69 +129,87 @@ const About = () => {
             <h2 className="text-2xl font-semibold mb-4 gradient-text">
               Quick Facts
             </h2>
-            <ul className="list-none space-y-3">
+            <m.ul
+              variants={listContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              className="list-none space-y-3"
+            >
               {quickFacts.map((fact) => (
                 <m.li
                   key={fact}
+                  variants={listItem}
                   className="flex items-center space-x-2 text-gray-300"
                 >
                   <span className="w-2 h-2 bg-white rounded-full" />
                   <span>{fact}</span>
                 </m.li>
               ))}
-            </ul>
+            </m.ul>
           </div>
 
           <div className="flex justify-start">
-            <Link
-              to="/skills"
-              className="btn btn-secondary px-6 py-3 text-sm"
-            >
+            <Link to="/skills" className="btn btn-secondary px-6 py-3 text-sm">
               My Skills
             </Link>
           </div>
         </ScrollAnimation>
       </div>
 
-      <ScrollAnimation>
-        <div className="mt-16">
+      <div className="mt-16">
+        <ScrollAnimation>
           <h2 className="text-2xl font-semibold mb-8 gradient-text">
             What I Work On
           </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {achievements.map((achievement) => (
-              <div
-                key={achievement.title}
-                className="liquid-glass p-6 rounded-2xl"
-              >
-                <div className="text-white mb-4">{achievement.icon}</div>
-                <h3 className="text-xl font-semibold mb-2">
-                  {achievement.title}
-                </h3>
-                <p className="text-gray-400">{achievement.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </ScrollAnimation>
+        </ScrollAnimation>
+        <m.div
+          variants={listContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+          className="grid md:grid-cols-3 gap-6"
+        >
+          {achievements.map((achievement) => (
+            <m.div
+              key={achievement.title}
+              variants={cardItem}
+              className="liquid-glass p-6 rounded-2xl"
+            >
+              <div className="text-white mb-4">{achievement.icon}</div>
+              <h3 className="text-xl font-semibold mb-2">{achievement.title}</h3>
+              <p className="text-gray-400">{achievement.description}</p>
+            </m.div>
+          ))}
+        </m.div>
+      </div>
 
-      <ScrollAnimation>
-        <div className="mt-16">
+      <div className="mt-16">
+        <ScrollAnimation>
           <h2 className="text-2xl font-semibold mb-8 gradient-text">
             Areas of Interest
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {interests.map((interest) => (
-              <div
-                key={interest}
-                className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-gray-300"
-              >
-                {interest}
-              </div>
-            ))}
-          </div>
-        </div>
-      </ScrollAnimation>
+        </ScrollAnimation>
+        <m.div
+          variants={listContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-60px" }}
+          className="grid grid-cols-2 md:grid-cols-3 gap-4"
+        >
+          {interests.map((interest) => (
+            <m.div
+              key={interest}
+              variants={chipItem}
+              whileHover={{ y: -2, borderColor: "rgba(255,255,255,0.25)" }}
+              transition={{ type: "spring", stiffness: 400, damping: 28 }}
+              className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-gray-300 hover:text-white transition-colors"
+            >
+              {interest}
+            </m.div>
+          ))}
+        </m.div>
+      </div>
     </div>
   );
 };

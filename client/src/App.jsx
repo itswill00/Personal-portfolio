@@ -8,7 +8,13 @@ import {
 } from "@/components/index";
 import { useSEO } from "@/hooks/useSEO";
 import { initSmoothScroll, scrollToTop } from "@/utils/smoothScroll";
-import { AnimatePresence, LazyMotion, domAnimation, m } from "framer-motion";
+import {
+  AnimatePresence,
+  LazyMotion,
+  MotionConfig,
+  domAnimation,
+  m,
+} from "framer-motion";
 import { Suspense, lazy, useEffect, useRef } from "react";
 import {
   BrowserRouter,
@@ -61,6 +67,7 @@ function AppLayout() {
 
   return (
     <LazyMotion features={domAnimation} strict>
+    <MotionConfig reducedMotion="user">
     <div className="min-h-dvh flex flex-col">
       <ErrorBoundary fallback={null}>
         <LiquidGlassFilter />
@@ -109,6 +116,7 @@ function AppLayout() {
       </main>
       <Footer />
     </div>
+    </MotionConfig>
     </LazyMotion>
   );
 }

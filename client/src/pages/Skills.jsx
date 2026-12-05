@@ -33,6 +33,9 @@ import {
   WireGuardLogo,
   AWSLogo,
 } from "@/components/BrandIcons";
+import { m } from "framer-motion";
+
+const EASE = [0.22, 1, 0.36, 1];
 
 const skills = [
   {
@@ -43,7 +46,6 @@ const skills = [
       { name: "Java", icon: <JavaLogo />, color: "#ED8B00" },
       { name: "Python", icon: <PythonLogo />, color: "#4B8BBE" },
       { name: "TypeScript", icon: <TypeScriptLogo />, color: "#3178C6" },
-
     ],
   },
   {
@@ -98,6 +100,31 @@ const skills = [
   },
 ];
 
+const gridContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.05 } },
+};
+
+const cardVariant = {
+  hidden: { opacity: 0, y: 40, scale: 0.96 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.65, ease: EASE },
+  },
+};
+
+const chipContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.05, delayChildren: 0.15 } },
+};
+
+const chipVariant = {
+  hidden: { opacity: 0, y: 10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
+};
+
 const Skills = () => {
   return (
     <div className="min-h-dvh pt-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pb-8">
@@ -107,53 +134,65 @@ const Skills = () => {
         </h1>
       </ScrollAnimation>
 
-      <ScrollAnimation>
+      <ScrollAnimation delay={0.05}>
         <p className="text-gray-400 mb-12 max-w-2xl">
           The languages, platforms and tools I actually ship with, from app code
           down to the build and the boot image.
         </p>
       </ScrollAnimation>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <m.div
+        variants={gridContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+      >
         {skills.map((skillGroup) => (
-          <ScrollAnimation key={skillGroup.category}>
-            <div className="liquid-glass p-6 rounded-2xl h-full">
-              <div className="flex items-center space-x-3 mb-6">
-                <div className="p-2 bg-white/10 rounded-lg">
-                  {skillGroup.icon}
-                </div>
-                <h2 className="text-lg font-semibold">{skillGroup.category}</h2>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                {skillGroup.items.map((skill) => (
+          <m.div
+            key={skillGroup.category}
+            variants={cardVariant}
+            className="liquid-glass p-6 rounded-2xl h-full"
+          >
+            <div className="flex items-center space-x-3 mb-6">
+              <div className="p-2 bg-white/10 rounded-lg">{skillGroup.icon}</div>
+              <h2 className="text-lg font-semibold">{skillGroup.category}</h2>
+            </div>
+            <m.div
+              variants={chipContainer}
+              className="grid grid-cols-2 gap-3"
+            >
+              {skillGroup.items.map((skill) => (
+                <m.div
+                  key={skill.name}
+                  variants={chipVariant}
+                  whileHover={{ y: -2, scale: 1.03 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 24 }}
+                  className="skill-chip bg-white/[0.04] border border-white/5 px-3 py-2.5 min-h-[44px] rounded-lg flex items-center gap-2 hover:bg-white/[0.08] group"
+                  style={
+                    skill.color
+                      ? { "--chip-color": skill.color, color: skill.color }
+                      : undefined
+                  }
+                >
                   <div
-                    key={skill.name}
-                    className="skill-chip bg-white/[0.04] border border-white/5 px-3 py-2.5 min-h-[44px] rounded-lg flex items-center gap-2 hover:bg-white/[0.08] group"
-                    style={
+                    className={
                       skill.color
-                        ? { "--chip-color": skill.color, color: skill.color }
-                        : undefined
+                        ? "shrink-0 group-hover:brightness-125 group-hover:scale-110 transition-all duration-300"
+                        : "shrink-0 text-gray-400 group-hover:text-white transition-colors"
                     }
                   >
-                    <div
-                      className={
-                        skill.color
-                          ? "shrink-0 group-hover:brightness-125 group-hover:scale-110 transition-all duration-300"
-                          : "shrink-0 text-gray-400 group-hover:text-white transition-colors"
-                      }
-                    >
-                      {skill.icon}
-                    </div>
-                    <span className="text-gray-300 group-hover:text-white transition-colors text-[13px] leading-tight">
-                      {skill.name}
-                    </span>
+                    {skill.icon}
                   </div>
-                ))}
-              </div>
-            </div>
-          </ScrollAnimation>
+                  <span className="text-gray-300 group-hover:text-white transition-colors text-[13px] leading-tight">
+                    {skill.name}
+                  </span>
+                </m.div>
+              ))}
+            </m.div>
+          </m.div>
         ))}
-      </div>
+      </m.div>
     </div>
   );
 };

@@ -369,3 +369,51 @@ html.is-refracting .liquid-glass[data-lens].glass-on::before {
   animation: term-blink 0.8s step-end infinite;
   vertical-align: text-bottom;
 }
+
+/* ── Button press + primary sheen ── */
+.btn {
+  will-change: transform;
+}
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+  transform: skewX(-18deg);
+  transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .btn-primary:hover::after {
+    left: 130%;
+  }
+}
+
+/* Guest: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .typed-cursor {
+    animation: none;
+  }
+  .btn-primary::after {
+    display: none;
+  }
+  .btn:active {
+    transform: none;
+  }
+}

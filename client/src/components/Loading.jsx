@@ -1,45 +1,30 @@
-import { m } from 'framer-motion'
+import { m } from "framer-motion";
 
 const Loading = () => {
   return (
-    <div className="fixed inset-0 bg-black z-50 flex flex-col items-center justify-center gap-8">
+    <div className="min-h-[60vh] flex flex-col items-center justify-center gap-5">
       <m.div
-        className="relative w-24 h-24"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3 }}
+        className="relative w-12 h-12"
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.25 }}
       >
-        <m.div className="absolute inset-0 rounded-full border-4 border-white/20" />
+        <div className="absolute inset-0 rounded-full border-2 border-white/10" />
         <m.div
-          className="absolute inset-0 rounded-full border-4 border-transparent border-t-white"
+          className="absolute inset-0 rounded-full border-2 border-transparent border-t-white/70"
           animate={{ rotate: 360 }}
-          transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
-        />
-        <m.div
-          className="absolute inset-2 rounded-full border-4 border-transparent border-t-white/50"
-          animate={{ rotate: -360 }}
-          transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
+          transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
         />
       </m.div>
       <m.div
-        className="space-y-2 text-center"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3 }}
+        className="font-mono text-xs tracking-widest uppercase text-gray-500"
+        animate={{ opacity: [0.4, 1, 0.4] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
       >
-        <m.div
-          className="text-2xl font-bold text-white"
-          animate={{ opacity: [1, 0.5, 1] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          Loading...
-        </m.div>
-        <m.div className="text-sm text-white/50">
-          Please wait while we set things up
-        </m.div>
+        loading
       </m.div>
     </div>
-  )
-}
+  );
+};
 
-export default Loading
+export default Loading;

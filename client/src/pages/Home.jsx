@@ -124,13 +124,23 @@ const Home = () => {
           className="flex flex-col items-center gap-4 sm:gap-6"
         >
           <div className="flex justify-center space-x-3 sm:space-x-4">
-            <Link
-              to="/about"
-              className="btn btn-secondary px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base"
+            <m.span
+              whileHover={{ scale: 1.04, y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 400, damping: 22 }}
+              className="inline-flex"
             >
-              <User className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-              About Me
-            </Link>
+              <Link
+                to="/about"
+                className="btn btn-secondary px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base group/btn"
+              >
+                <User
+                  className="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover/btn:-rotate-12"
+                  aria-hidden="true"
+                />
+                About Me
+              </Link>
+            </m.span>
           </div>
 
           <button
@@ -163,80 +173,62 @@ const Home = () => {
           variants={container}
           className="grid grid-cols-3 sm:flex justify-center gap-2 sm:gap-4 mt-8 sm:mt-11 w-full sm:max-w-none mx-auto"
         >
-          <m.a
-            variants={item}
-            href={CONTACT_INFO.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-lens
-            className="liquid-glass flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 w-full rounded-2xl px-2 py-3 sm:px-4 sm:py-3.5 text-center sm:text-left group"
-            whileHover={{ y: -3, scale: 1.01 }}
-            whileTap={{ scale: 0.985 }}
-            transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            aria-label="Visit GitHub profile"
-          >
-            <div className="p-2.5 rounded-xl bg-white/[0.04] shrink-0 transition-colors">
-              <Github className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
-            </div>
-            <span className="flex min-w-0 flex-col items-center sm:items-start leading-tight">
-              <span className="text-[11px] sm:text-base font-semibold truncate max-w-full">
-                {displayRepos}
+          {[
+            {
+              key: "github",
+              href: CONTACT_INFO.github,
+              label: "Visit GitHub profile",
+              Icon: Github,
+              value: displayRepos,
+              sub: "Projects",
+            },
+            {
+              key: "telegram",
+              href: CONTACT_INFO.telegram,
+              label: "Message on Telegram",
+              Icon: Send,
+              value: CONTACT_INFO.telegramHandle,
+              sub: "Telegram",
+            },
+            {
+              key: "instagram",
+              href: CONTACT_INFO.instagram,
+              label: "Instagram profile",
+              Icon: Instagram,
+              value: CONTACT_INFO.instagramHandle,
+              sub: "Instagram",
+            },
+          ].map(({ key, href, label, Icon, value, sub }) => (
+            <m.a
+              key={key}
+              variants={item}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-lens
+              className="liquid-glass flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 w-full rounded-2xl px-2 py-3 sm:px-4 sm:py-3.5 text-center sm:text-left group"
+              whileHover={{ y: -4, scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 340, damping: 22 }}
+              aria-label={label}
+            >
+              <m.div
+                className="p-2.5 rounded-xl bg-white/[0.04] shrink-0 transition-colors"
+                whileHover={{ rotate: -8, scale: 1.1 }}
+                transition={{ type: "spring", stiffness: 400, damping: 15 }}
+              >
+                <Icon className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
+              </m.div>
+              <span className="flex min-w-0 flex-col items-center sm:items-start leading-tight">
+                <span className="text-[11px] sm:text-base font-semibold truncate max-w-full">
+                  {value}
+                </span>
+                <span className="text-[10px] sm:text-xs text-gray-400 truncate">
+                  {sub}
+                </span>
               </span>
-              <span className="text-[10px] sm:text-xs text-gray-400 truncate">
-                Projects
-              </span>
-            </span>
-          </m.a>
-
-          <m.a
-            variants={item}
-            href={CONTACT_INFO.telegram}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-lens
-            className="liquid-glass flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 w-full rounded-2xl px-2 py-3 sm:px-4 sm:py-3.5 text-center sm:text-left group"
-            whileHover={{ y: -3, scale: 1.01 }}
-            whileTap={{ scale: 0.985 }}
-            transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            aria-label="Message on Telegram"
-          >
-            <div className="p-2.5 rounded-xl bg-white/[0.04] shrink-0 transition-colors">
-              <Send className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
-            </div>
-            <span className="flex min-w-0 flex-col items-center sm:items-start leading-tight">
-              <span className="text-[11px] sm:text-base font-semibold truncate max-w-full">
-                {CONTACT_INFO.telegramHandle}
-              </span>
-              <span className="hidden sm:block text-xs text-gray-400 truncate">
-                Telegram
-              </span>
-            </span>
-          </m.a>
-
-          <m.a
-            variants={item}
-            href={CONTACT_INFO.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-lens
-            className="liquid-glass flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3 w-full rounded-2xl px-2 py-3 sm:px-4 sm:py-3.5 text-center sm:text-left group"
-            whileHover={{ y: -3, scale: 1.01 }}
-            whileTap={{ scale: 0.985 }}
-            transition={{ type: "spring", stiffness: 320, damping: 24 }}
-            aria-label="Instagram profile"
-          >
-            <div className="p-2.5 rounded-xl bg-white/[0.04] shrink-0 transition-colors">
-              <Instagram className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
-            </div>
-            <span className="flex min-w-0 flex-col items-center sm:items-start leading-tight">
-              <span className="text-[11px] sm:text-base font-semibold truncate max-w-full">
-                {CONTACT_INFO.instagramHandle}
-              </span>
-              <span className="hidden sm:block text-xs text-gray-400 truncate">
-                Instagram
-              </span>
-            </span>
-          </m.a>
+            </m.a>
+          ))}
         </m.div>
       </m.div>
     </div>

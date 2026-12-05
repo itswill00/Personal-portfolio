@@ -10,6 +10,21 @@ const ROUTES = [
   { path: "/contact", label: "contact" },
 ];
 
+const lineVariants = {
+  hidden: { opacity: 0, x: -10 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const TermLine = ({ children, className = "" }) => (
+  <m.div variants={lineVariants} className={className || "text-gray-400"}>
+    {children}
+  </m.div>
+);
+
 const NotFound = () => {
   const location = useLocation();
   const [cursor, setCursor] = useState(true);
@@ -23,9 +38,9 @@ const NotFound = () => {
     <div className="min-h-dvh flex items-center justify-center px-4">
       <h1 className="sr-only">Page not found</h1>
       <m.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, y: 18, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 150, damping: 20, mass: 0.9 }}
         className="w-full max-w-lg"
       >
         {/* terminal window */}
@@ -44,48 +59,35 @@ const NotFound = () => {
           </div>
 
           {/* body */}
-          <div className="p-5 sm:p-6 font-mono text-sm leading-relaxed space-y-2.5">
+          <m.div
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.18, delayChildren: 0.2 } },
+            }}
+            className="p-5 sm:p-6 font-mono text-sm leading-relaxed space-y-2.5"
+          >
             {/* first command */}
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.15 }}
-              className="text-gray-400"
-            >
+            <TermLine>
               $ ls <span className="text-cyan-400">{location.pathname}</span>
-            </m.div>
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.35 }}
-              className="text-red-400"
-            >
-              ls: cannot access &apos;{location.pathname}&apos;: No such file or directory
-            </m.div>
+            </TermLine>
+            <TermLine className="text-red-400">
+              ls: cannot access &apos;{location.pathname}&apos;: No such file or
+              directory
+            </TermLine>
 
             {/* second command */}
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.55 }}
-              className="text-gray-400"
-            >
+            <TermLine>
               $ which {location.pathname.slice(1) || "''"}
-            </m.div>
-            <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.75 }}
-              className="text-red-400"
-            >
+            </TermLine>
+            <TermLine className="text-red-400">
               bash: type: {location.pathname.slice(1) || "''"}: not found
-            </m.div>
+            </TermLine>
 
             {/* suggestions */}
             <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.0 }}
+              variants={lineVariants}
               className="pt-3 border-t border-white/[0.06]"
             >
               <div className="text-gray-400 mb-2">$ ls /</div>
@@ -105,9 +107,7 @@ const NotFound = () => {
 
             {/* prompt */}
             <m.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.3 }}
+              variants={lineVariants}
               className="flex items-center gap-1.5 pt-0.5"
             >
               <span className="text-green-400">wildhan@portfolio</span>
@@ -125,7 +125,7 @@ const NotFound = () => {
                 cd /
               </Link>
             </m.div>
-          </div>
+          </m.div>
         </div>
       </m.div>
     </div>

@@ -175,18 +175,24 @@ const Contact = () => {
 
   const progressPct = (countdown / PENDING_DURATION) * 100;
 
+  const EASE = [0.22, 1, 0.36, 1];
+
   return (
     <div className="min-h-dvh pt-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pb-8">
       <m.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.12 } },
+        }}
       >
         <m.div
           className="mb-8 sm:mb-12"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
+          variants={{
+            hidden: { opacity: 0, x: -28 },
+            visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: EASE } },
+          }}
         >
           <h1 className="text-4xl font-bold gradient-text">Get in Touch</h1>
           <p className="text-gray-400 mt-3 max-w-2xl">
@@ -199,21 +205,33 @@ const Contact = () => {
           {/* Left: contact info */}
           <div className="space-y-6 sm:space-y-8">
             <m.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              variants={{
+                hidden: { opacity: 0, x: -28 },
+                visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: EASE } },
+              }}
               className="liquid-glass p-5 sm:p-6 rounded-2xl"
             >
               <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
                 Contact Information
               </h2>
-              <div className="space-y-3 sm:space-y-4">
-                {contactInfo.map((info, index) => (
+              <m.div
+                className="space-y-3 sm:space-y-4"
+                variants={{
+                  hidden: {},
+                  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
+                }}
+              >
+                {contactInfo.map((info) => (
                   <m.div
                     key={info.label}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                    variants={{
+                      hidden: { opacity: 0, x: -16 },
+                      visible: {
+                        opacity: 1,
+                        x: 0,
+                        transition: { duration: 0.45, ease: EASE },
+                      },
+                    }}
                     className="group"
                   >
                     {info.link ? (
@@ -248,13 +266,14 @@ const Contact = () => {
                     )}
                   </m.div>
                 ))}
-              </div>
+              </m.div>
             </m.div>
 
             <m.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
+              variants={{
+                hidden: { opacity: 0, x: -28 },
+                visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: EASE } },
+              }}
               className="liquid-glass p-5 sm:p-6 rounded-2xl"
             >
               <h2 className="text-lg sm:text-xl font-semibold mb-4">
@@ -270,9 +289,10 @@ const Contact = () => {
 
           {/* Right: form box · pending card lives inside here */}
           <m.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            variants={{
+              hidden: { opacity: 0, x: 32 },
+              visible: { opacity: 1, x: 0, transition: { duration: 0.7, ease: EASE } },
+            }}
             className="liquid-glass p-6 sm:p-8 rounded-2xl lg:self-start"
           >
             <h2 className="text-lg sm:text-xl font-semibold mb-6">

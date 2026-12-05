@@ -11,6 +11,8 @@ const EXCLUDED = new Set([USER.toLowerCase(), "personal-portfolio"]);
 
 const cleanText = (text) => (text ? text.replace(/\s*[\u2014\u2013]\s*/g, ", ") : "");
 
+const EASE = [0.22, 1, 0.36, 1];
+
 const relativeTime = (iso) => {
   if (!iso) return "";
   const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
@@ -97,13 +99,29 @@ const pickProjects = (repos) =>
     })
     .slice(0, 6);
 
+const gridContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+};
+
+const cardVariant = {
+  hidden: { opacity: 0, y: 44, scale: 0.95 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.7, ease: EASE },
+  },
+};
+
 const RepoCard = ({ repo }) => {
   const color = LANG_COLOR[repo.language] || "#7c6cff";
   const tags = (repo.topics || []).filter(Boolean).slice(0, 4);
 
   return (
     <m.div
-      whileHover={{ y: -2 }}
+      variants={cardVariant}
+      whileHover={{ y: -4, scale: 1.015 }}
       transition={{ type: "spring", stiffness: 320, damping: 26 }}
       className="liquid-glass rounded-2xl overflow-hidden h-full flex flex-col group"
     >
@@ -113,7 +131,13 @@ const RepoCard = ({ repo }) => {
           background: `radial-gradient(120% 140% at 15% 0%, ${color}2e, transparent 62%), linear-gradient(140deg, #121218, #0a0a0f)`,
         }}
       >
-        <div className="flex items-center justify-between gap-3">
+        <m.div
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+          style={{
+            background: `radial-gradient(140% 120% at 50% 120%, ${color}30, transparent 60%)`,
+          }}
+        />
+        <div className="flex items-center justify-between gap-3 relative">
           <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-gray-400">
             <span
               className="w-2 h-2 rounded-full shrink-0"
@@ -130,7 +154,7 @@ const RepoCard = ({ repo }) => {
           )}
         </div>
 
-        <div className="flex items-end justify-between gap-3">
+        <div className="flex items-end justify-between gap-3 relative">
           <p className="font-mono text-[11px] leading-relaxed text-gray-500 line-clamp-2">
             {tags.map((tag) => `#${tag}`).join("  ")}
           </p>
@@ -212,14 +236,20 @@ const Projects = () => {
       </ScrollAnimation>
 
       {isLoading && !data && (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <m.div
+          variants={gridContainer}
+          initial="hidden"
+          animate="visible"
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
           {Array.from({ length: 3 }).map((_, i) => (
-            <div
+            <m.div
               key={i}
+              variants={cardVariant}
               className="liquid-glass rounded-2xl h-80 animate-pulse opacity-60"
             />
           ))}
-        </div>
+        </m.div>
       )}
 
       {error && !data && (
@@ -228,13 +258,17 @@ const Projects = () => {
         </p>
       )}
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <m.div
+        variants={gridContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+      >
         {projects.map((project) => (
-          <ScrollAnimation key={project.id || project.name}>
-            <RepoCard repo={project} />
-          </ScrollAnimation>
+          <RepoCard key={project.id || project.name} repo={project} />
         ))}
-      </div>
+      </m.div>
     </div>
   );
 };
