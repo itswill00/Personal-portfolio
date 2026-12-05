@@ -1,3 +1,4 @@
+import Typewriter from "@/components/Typewriter";
 import { CONTACT_INFO } from "@/config/contact";
 import { fetcher, formatRepoCount, isTouchDevice } from "@/utils/helpers";
 import { m } from "framer-motion";
@@ -96,9 +97,17 @@ const Home = () => {
 
         <m.h2
           variants={item}
-          className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 relative tracking-tighter"
+          className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 sm:mb-6 relative tracking-tighter flex items-center justify-center flex-wrap gap-x-2"
         >
-          I build for Android &amp; Linux
+          <span className="text-gray-600 select-none font-mono text-xl sm:text-2xl md:text-3xl">
+            $
+          </span>
+          <Typewriter
+            text="I build for Android & Linux"
+            speed={42}
+            delay={600}
+            className="align-middle"
+          />
         </m.h2>
 
         <m.p

@@ -6,3 +6,5 @@ export { default as LiquidGlassFilter } from "./LiquidGlassFilter";
 export { default as Navbar } from "./Navbar";
 export { ScrollAnimation } from "./ScrollAnimation";
 export { default as SearchDialog } from "./SearchDialog";
+export { default as TerminalPalette } from "./TerminalPalette";
+export { default as Typewriter } from "./Typewriter";

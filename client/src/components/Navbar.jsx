@@ -2,7 +2,7 @@ import { m, useMotionValueEvent, useScroll } from "framer-motion";
 import { Code2, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import SearchDialog from "./SearchDialog";
+import TerminalPalette from "./TerminalPalette";
 
 const navLinks = [
   { path: "/", label: "Home" },
@@ -66,9 +66,9 @@ const Navbar = () => {
               </Link>
             </div>
 
-            {/* Center · Full search bar (lg+ only) */}
+            {/* Center · Full terminal bar (lg+ only) */}
             <div className="hidden lg:flex flex-1 justify-center">
-              <SearchDialog />
+              <TerminalPalette />
             </div>
 
             {/* Right · Nav links (md+) */}
@@ -90,15 +90,15 @@ const Navbar = () => {
                 </Link>
               ))}
 
-              {/* Icon-only search for md-lg range */}
+              {/* Icon-only terminal for md-lg range */}
               <div className="lg:hidden ml-1">
-                <SearchDialog iconOnly />
+                <TerminalPalette iconOnly />
               </div>
             </div>
 
-            {/* Mobile · Search icon + Hamburger (below md) */}
+            {/* Mobile · Terminal icon + Hamburger (below md) */}
             <div className="flex md:hidden items-center ml-auto">
-              <SearchDialog iconOnly />
+              <TerminalPalette iconOnly />
               <button
                 className="p-2 text-gray-400 hover:text-white transition-colors"
                 onClick={() => setIsMenuOpen((prev) => !prev)}

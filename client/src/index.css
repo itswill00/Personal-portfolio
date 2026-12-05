@@ -331,3 +331,32 @@ html.is-refracting .liquid-glass[data-lens].glass-on::before {
     animation: none;
   }
 }
+
+/* ── Terminal cursor blink ── */
+@keyframes term-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Scrollbar for terminal ── */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+
+/* ── Typewriter cursor ── */
+.typed-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: rgba(255, 255, 255, 0.7);
+  margin-left: 2px;
+  animation: term-blink 0.8s step-end infinite;
+  vertical-align: text-bottom;
+}
