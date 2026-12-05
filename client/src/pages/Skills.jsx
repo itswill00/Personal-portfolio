@@ -129,13 +129,17 @@ const Skills = () => {
                 {skillGroup.items.map((skill) => (
                   <div
                     key={skill.name}
-                    className="bg-white/[0.04] border border-white/5 px-3 py-2.5 min-h-[44px] rounded-lg flex items-center gap-2 transition-colors hover:bg-white/[0.08] group"
-                    style={skill.color ? { color: skill.color } : undefined}
+                    className="skill-chip bg-white/[0.04] border border-white/5 px-3 py-2.5 min-h-[44px] rounded-lg flex items-center gap-2 hover:bg-white/[0.08] group"
+                    style={
+                      skill.color
+                        ? { "--chip-color": skill.color, color: skill.color }
+                        : undefined
+                    }
                   >
                     <div
                       className={
                         skill.color
-                          ? "shrink-0 group-hover:brightness-125 transition-[filter]"
+                          ? "shrink-0 group-hover:brightness-125 group-hover:scale-110 transition-all duration-300"
                           : "shrink-0 text-gray-400 group-hover:text-white transition-colors"
                       }
                     >

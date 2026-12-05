@@ -1,80 +1,132 @@
 import { m } from "framer-motion";
-import { Link } from "react-router-dom";
-import { Home } from "lucide-react";
-import { ScrollAnimation } from "@/components/ScrollAnimation";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+
+const ROUTES = [
+  { path: "/", label: "home" },
+  { path: "/about", label: "about" },
+  { path: "/skills", label: "skills" },
+  { path: "/projects", label: "projects" },
+  { path: "/contact", label: "contact" },
+];
 
 const NotFound = () => {
+  const location = useLocation();
+  const [cursor, setCursor] = useState(true);
+
+  useEffect(() => {
+    const t = setInterval(() => setCursor((v) => !v), 530);
+    return () => clearInterval(t);
+  }, []);
+
   return (
     <div className="min-h-dvh flex items-center justify-center px-4">
-      <div className="text-center max-w-2xl mx-auto relative z-10">
-        <ScrollAnimation>
-          <m.div
-            className="relative"
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-          >
+      <m.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-lg"
+      >
+        {/* terminal window */}
+        <div
+          className="rounded-xl overflow-hidden shadow-2xl border border-white/[0.08]"
+          style={{ background: "#0d1117" }}
+        >
+          {/* title bar */}
+          <div className="flex items-center gap-2 px-4 h-10 bg-[#161b22] border-b border-white/[0.06] select-none">
+            <span className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+            <span className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+            <span className="w-3 h-3 rounded-full bg-[#27c93f]" />
+            <span className="ml-3 text-[11px] text-gray-500 font-mono">
+              wildhan@portfolio:~
+            </span>
+          </div>
+
+          {/* body */}
+          <div className="p-5 sm:p-6 font-mono text-sm leading-relaxed space-y-2.5">
+            {/* first command */}
             <m.div
-              className="text-[clamp(6rem,30vw,12rem)] font-bold leading-none gradient-text"
-              animate={{ y: [0, -20, 0], rotate: [0, -5, 5, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.15 }}
+              className="text-gray-500"
             >
-              404
+              $ ls <span className="text-cyan-400">{location.pathname}</span>
             </m.div>
-          </m.div>
-        </ScrollAnimation>
-
-        <ScrollAnimation>
-          <m.h2
-            className="text-3xl md:text-4xl font-bold mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-          >
-            Page Not Found
-          </m.h2>
-        </ScrollAnimation>
-
-        <ScrollAnimation>
-          <m.p
-            className="text-gray-400 mb-8 text-lg"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-          >
-            Oops! The page you&apos;re looking for seems to have vanished into the
-            digital void.
-          </m.p>
-        </ScrollAnimation>
-
-        <ScrollAnimation>
-          <m.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-          >
-            <Link
-              to="/"
-              className="btn btn-primary px-6 py-3 group"
+            <m.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.35 }}
+              className="text-red-400"
             >
-              <Home className="w-5 h-5 group-hover:scale-110 transition-transform" />
-              <span>Back to Home</span>
-            </Link>
-          </m.div>
-        </ScrollAnimation>
+              ls: cannot access &apos;{location.pathname}&apos;: No such file or directory
+            </m.div>
 
-        <m.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200%] h-[200%] -z-10 pointer-events-none"
-          animate={{
-            background: [
-              "radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 50%)",
-              "radial-gradient(circle at center, rgba(255,255,255,0.2) 0%, transparent 50%)",
-              "radial-gradient(circle at center, rgba(255,255,255,0.1) 0%, transparent 50%)",
-            ],
-          }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </div>
+            {/* second command */}
+            <m.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.55 }}
+              className="text-gray-500"
+            >
+              $ which {location.pathname.slice(1) || "''"}
+            </m.div>
+            <m.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.75 }}
+              className="text-red-400"
+            >
+              bash: type: {location.pathname.slice(1) || "''"}: not found
+            </m.div>
+
+            {/* suggestions */}
+            <m.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.0 }}
+              className="pt-3 border-t border-white/[0.06]"
+            >
+              <div className="text-gray-500 mb-2">$ ls /</div>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+                {ROUTES.map((r) => (
+                  <Link
+                    key={r.path}
+                    to={r.path}
+                    className="flex items-center gap-2 text-gray-400 hover:text-green-400 transition-all hover:translate-x-1"
+                  >
+                    <span className="text-gray-600">-</span>
+                    <span>{r.path === "/" ? "." : r.path.slice(1)}</span>
+                  </Link>
+                ))}
+              </div>
+            </m.div>
+
+            {/* prompt */}
+            <m.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.3 }}
+              className="flex items-center gap-1.5 pt-0.5"
+            >
+              <span className="text-green-400">wildhan@portfolio</span>
+              <span className="text-gray-500">:</span>
+              <span className="text-cyan-400">~</span>
+              <span className="text-gray-500">$</span>
+              <span
+                className="inline-block w-[0.55em] h-[1.1em] bg-green-400/70 transition-opacity duration-75"
+                style={{ opacity: cursor ? 1 : 0 }}
+              />
+              <Link
+                to="/"
+                className="ml-2 text-gray-500 hover:text-green-400 transition-colors underline decoration-dotted underline-offset-2"
+              >
+                cd /
+              </Link>
+            </m.div>
+          </div>
+        </div>
+      </m.div>
     </div>
   );
 };

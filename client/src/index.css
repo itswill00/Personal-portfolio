@@ -350,6 +350,15 @@ html.is-refracting .liquid-glass[data-lens].glass-on::before {
   border-radius: 2px;
 }
 
+/* ── Skill chip glow on hover ── */
+.skill-chip {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.3s ease;
+}
+.skill-chip:hover {
+  border-color: var(--chip-color, rgba(255,255,255,0.2)) !important;
+  box-shadow: 0 0 28px -10px var(--chip-color, transparent);
+}
+
 /* ── Typewriter cursor ── */
 .typed-cursor {
   display: inline-block;
