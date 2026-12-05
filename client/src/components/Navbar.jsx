@@ -18,7 +18,7 @@ const Navbar = () => {
   const location = useLocation();
   const menuRef = useRef(null);
   const lastY = useRef(0);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const delta = y - lastY.current;
@@ -52,6 +52,16 @@ const Navbar = () => {
     >
       <div className="relative">
         <div className="absolute inset-0 bg-black/50 backdrop-blur-xl" />
+
+        {/* Scroll progress bar */}
+        <m.div
+          className="absolute bottom-0 left-0 right-0 h-[1px] origin-left z-10"
+          style={{
+            scaleX: scrollYProgress,
+            opacity: scrollYProgress,
+            background: "linear-gradient(90deg, rgba(124,108,255,0.3), rgba(124,108,255,0.8), rgba(124,108,255,0.3))",
+          }}
+        />
 
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center">
