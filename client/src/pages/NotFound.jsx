@@ -21,6 +21,7 @@ const NotFound = () => {
 
   return (
     <div className="min-h-dvh flex items-center justify-center px-4">
+      <h1 className="sr-only">Page not found</h1>
       <m.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -37,7 +38,7 @@ const NotFound = () => {
             <span className="w-3 h-3 rounded-full bg-[#ff5f56]" />
             <span className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
             <span className="w-3 h-3 rounded-full bg-[#27c93f]" />
-            <span className="ml-3 text-[11px] text-gray-500 font-mono">
+            <span className="ml-3 text-[11px] text-gray-400 font-mono">
               wildhan@portfolio:~
             </span>
           </div>
@@ -49,7 +50,7 @@ const NotFound = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.15 }}
-              className="text-gray-500"
+              className="text-gray-400"
             >
               $ ls <span className="text-cyan-400">{location.pathname}</span>
             </m.div>
@@ -67,7 +68,7 @@ const NotFound = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.55 }}
-              className="text-gray-500"
+              className="text-gray-400"
             >
               $ which {location.pathname.slice(1) || "''"}
             </m.div>
@@ -87,7 +88,7 @@ const NotFound = () => {
               transition={{ delay: 1.0 }}
               className="pt-3 border-t border-white/[0.06]"
             >
-              <div className="text-gray-500 mb-2">$ ls /</div>
+              <div className="text-gray-400 mb-2">$ ls /</div>
               <div className="grid grid-cols-2 gap-x-4 gap-y-1">
                 {ROUTES.map((r) => (
                   <Link
@@ -110,16 +111,16 @@ const NotFound = () => {
               className="flex items-center gap-1.5 pt-0.5"
             >
               <span className="text-green-400">wildhan@portfolio</span>
-              <span className="text-gray-500">:</span>
+              <span className="text-gray-400">:</span>
               <span className="text-cyan-400">~</span>
-              <span className="text-gray-500">$</span>
+              <span className="text-gray-400">$</span>
               <span
                 className="inline-block w-[0.55em] h-[1.1em] bg-green-400/70 transition-opacity duration-75"
                 style={{ opacity: cursor ? 1 : 0 }}
               />
               <Link
                 to="/"
-                className="ml-2 text-gray-500 hover:text-green-400 transition-colors underline decoration-dotted underline-offset-2"
+                className="ml-2 text-gray-400 hover:text-green-400 transition-colors underline decoration-dotted underline-offset-2"
               >
                 cd /
               </Link>

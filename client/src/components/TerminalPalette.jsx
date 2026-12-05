@@ -1,7 +1,7 @@
 import { CONTACT_INFO } from "@/config/contact";
 import { searchData } from "@/config/searchData";
-import { AnimatePresence, m } from "framer-motion";
-import { Command, Search, Terminal } from "lucide-react";
+import { m } from "framer-motion";
+import { Command, Terminal } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 

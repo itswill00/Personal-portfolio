@@ -48,7 +48,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-white">Contact</h3>
+            <h2 className="text-sm font-semibold text-white">Contact</h2>
             <ul className="space-y-2.5">
               <li>
                 <a
@@ -65,7 +65,7 @@ const Footer = () => {
 
           {/* Quick links */}
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-white">Quick Links</h3>
+            <h2 className="text-sm font-semibold text-white">Quick Links</h2>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-0 md:justify-items-start">
               {columns.flat().map((link) => (
                 <Link
@@ -81,7 +81,7 @@ const Footer = () => {
 
           {/* Social */}
           <div className="space-y-3">
-            <h3 className="text-sm font-semibold text-white">Social</h3>
+            <h2 className="text-sm font-semibold text-white">Social</h2>
             <div className="flex items-center justify-center md:justify-start gap-1">
               {socials.map(({ href, label, Icon }) => (
                 <a

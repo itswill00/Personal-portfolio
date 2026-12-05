@@ -8,7 +8,6 @@ import {
   Settings2,
   Shield,
   Smartphone,
-  Terminal,
   Wrench,
 } from "lucide-react";
 import { ScrollAnimation } from "@/components/ScrollAnimation";

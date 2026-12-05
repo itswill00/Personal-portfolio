@@ -204,9 +204,9 @@ const Contact = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="liquid-glass p-5 sm:p-6 rounded-2xl"
             >
-              <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
+              <h2 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
                 Contact Information
-              </h3>
+              </h2>
               <div className="space-y-3 sm:space-y-4">
                 {contactInfo.map((info, index) => (
                   <m.div
@@ -257,9 +257,9 @@ const Contact = () => {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="liquid-glass p-5 sm:p-6 rounded-2xl"
             >
-              <h3 className="text-lg sm:text-xl font-semibold mb-4">
+              <h2 className="text-lg sm:text-xl font-semibold mb-4">
                 Office Hours
-              </h3>
+              </h2>
               <div className="space-y-2 text-gray-400 text-sm sm:text-base">
                 <p>{OFFICE_HOURS.weekday}</p>
                 <p>{OFFICE_HOURS.saturday}</p>
@@ -275,9 +275,9 @@ const Contact = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="liquid-glass p-6 sm:p-8 rounded-2xl lg:self-start"
           >
-            <h3 className="text-lg sm:text-xl font-semibold mb-6">
+            <h2 className="text-lg sm:text-xl font-semibold mb-6">
               Send a Message
-            </h3>
+            </h2>
 
             <form
               onSubmit={handleSubmit}
